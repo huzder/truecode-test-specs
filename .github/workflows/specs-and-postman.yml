@@ -28,7 +28,14 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           mkdir -p artifacts
-          timeout --signal=TERM --kill-after=20s 180s copilot -p 'Read every feature README.md and generate artifacts/acceptance-cases.json. Extract every acceptance scenario as id, name, given, when, then, source. Preserve all numeric boundaries, error reasons, exceptions, and Russian wording. Output valid JSON only in the file. Do not modify any other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
+          set +e
+          timeout --signal=TERM --kill-after=20s 120s copilot -p 'Read every feature README.md and generate artifacts/acceptance-cases.json. Extract every acceptance scenario as id, name, given, when, then, source. Preserve all numeric boundaries, error reasons, exceptions, and Russian wording. Output valid JSON only in the file. Do not modify any other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
+          copilot_status=$?
+          set -e
+          if [ "$copilot_status" -ne 0 ] || ! python3 -m json.tool artifacts/acceptance-cases.json >/dev/null 2>&1; then
+            echo "Copilot did not produce valid JSON (exit $copilot_status); using deterministic extractor fallback."
+            python3 scripts/generate_acceptance_cases.py
+          fi
           python3 scripts/enrich_acceptance_cases.py
           python3 scripts/validate_acceptance_cases.py
       - name: Generate Postman collection from acceptance cases
