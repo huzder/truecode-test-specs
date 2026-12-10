@@ -32,15 +32,13 @@ jobs:
           python3 -m json.tool artifacts/acceptance-cases.json >/dev/null
       - name: Generate Postman collection from acceptance cases
         run: python3 scripts/generate_postman_collection.py
-      - name: Generate OpenAPI documentation from acceptance cases
-        run: python3 scripts/generate_openapi.py
       - name: Commit generated results to the PR
         env:
           BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
           git config user.name 'copilot[bot]'
           git config user.email 'copilot[bot]@users.noreply.github.com'
-          git add artifacts/acceptance-cases.json artifacts/acceptance.postman_collection.json artifacts/openapi.json
+          git add artifacts/acceptance-cases.json artifacts/acceptance.postman_collection.json
           if ! git diff --cached --quiet; then git commit -m 'ci: rebuild acceptance cases and Postman collection'; git push origin "HEAD:${BRANCH}"; fi
       - name: Enable auto-merge after required review
         env:
