@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir -p artifacts
           set +e
-          timeout --signal=TERM --kill-after=20s 120s copilot -p 'Read every feature README.md and generate artifacts/acceptance-cases.json. Extract every acceptance scenario as id, name, given, when, then, source. Preserve all numeric boundaries, error reasons, exceptions, and Russian wording. Output valid JSON only in the file. Do not modify any other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
+          timeout --signal=TERM --kill-after=20s 120s copilot -p 'Read every feature README.md and generate artifacts/acceptance-cases.json. Extract every acceptance scenario as id, name, given, when, then, source. If you can determine concrete API request and response JSON from the requirement, include it under request/expected. Never invent fields such as acceptanceCase or result: when the requirement does not specify a body, use {} and put checks in structured assertions. Preserve all numeric boundaries, error reasons, exceptions, and Russian wording. Output valid JSON only in the file. Do not modify any other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
           copilot_status=$?
           set -e
           if [ "$copilot_status" -ne 0 ] || ! python3 -m json.tool artifacts/acceptance-cases.json >/dev/null 2>&1; then
