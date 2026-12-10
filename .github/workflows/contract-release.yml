@@ -1,0 +1,96 @@
+name: Publish contract version and GitHub Pages
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: contract-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Calculate semantic contract version
+        id: version
+        run: |
+          latest=$(git tag --list 'v*' --sort=-version:refname | head -1)
+          previous=/tmp/previous-openapi.json
+          rm -f "$previous"
+          if [ -n "$latest" ]; then
+            git show "$latest:openapi.json" > "$previous" 2>/dev/null || git show "$latest:artifacts/openapi.json" > "$previous" 2>/dev/null || rm -f "$previous"
+          fi
+          python3 scripts/contract_version.py --current artifacts/openapi.json --previous "$previous" --latest-tag "$latest" --metadata artifacts/release-metadata.json
+          version=$(python3 -c 'import json; print(json.load(open("artifacts/release-metadata.json"))["version"])')
+          tag=$(python3 -c 'import json; print(json.load(open("artifacts/release-metadata.json"))["tag"])')
+          previous_version=$(python3 -c 'import json; print(json.load(open("artifacts/release-metadata.json")).get("previousVersion") or "legacy")')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "previous_version=$previous_version" >> "$GITHUB_OUTPUT"
+      - name: Save tagged contract files
+        run: |
+          cp artifacts/openapi.json openapi.json
+          cp artifacts/acceptance.postman_collection.json postmancollection.json
+          git config user.name 'contracts-release[bot]'
+          git config user.email 'contracts-release[bot]@users.noreply.github.com'
+          git add openapi.json postmancollection.json artifacts/openapi.json artifacts/acceptance.postman_collection.json artifacts/release-metadata.json
+          if ! git diff --cached --quiet; then
+            git commit -m "release: contract ${{ steps.version.outputs.tag }} [skip ci]"
+            git push origin HEAD:main
+          fi
+          git tag -a "${{ steps.version.outputs.tag }}" -m "Contract release ${{ steps.version.outputs.version }}"
+          git push origin "${{ steps.version.outputs.tag }}"
+      - name: Checkout GitHub Pages content
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: pages
+          token: ${{ github.token }}
+      - name: Build versioned GitHub Pages site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+          PREVIOUS_VERSION: ${{ steps.version.outputs.previous_version }}
+        run: |
+          if [ ! -d pages/.git ]; then
+            rm -rf pages
+            mkdir pages
+            git -C pages init
+            git -C pages remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+            git -C pages checkout --orphan gh-pages
+            git -C pages config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          fi
+          if [ -d pages/current ]; then mv pages/current "pages/${PREVIOUS_VERSION}"; fi
+          mkdir -p pages/current
+          cp artifacts/openapi.json pages/current/openapi.json
+          cp artifacts/acceptance.postman_collection.json pages/current/postmancollection.json
+          cp artifacts/release-metadata.json pages/current/release-metadata.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path('artifacts/release-metadata.json').read_text())
+          lines = [f"# Contract {data['tag']}", '', f"Bump: **{data['bump']}**", '', '## Changes', '']
+          lines += [f'- {item}' for item in data['changes']]
+          lines += ['', '## Artifacts', '', '- [OpenAPI](openapi.json)', '- [Postman collection](postmancollection.json)']
+          Path('pages/current/changes.md').write_text('\n'.join(lines) + '\n')
+          Path('pages/current/index.html').write_text(f'<h1>Contract {data["tag"]}</h1><p><a href="openapi.json">OpenAPI</a> · <a href="postmancollection.json">Postman</a> · <a href="changes.md">Changes</a></p>')
+          PY
+          touch pages/.nojekyll
+          git -C pages config user.name 'contracts-release[bot]'
+          git -C pages config user.email 'contracts-release[bot]@users.noreply.github.com'
+          git -C pages add -A
+          git -C pages commit -m "docs: publish contract $TAG" || true
+          git -C pages push origin HEAD:gh-pages
