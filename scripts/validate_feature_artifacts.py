@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 import json
+import os
 import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
+output = Path(os.environ.get('CONTRACT_OUTPUT_DIR', str(root / '.contract-work')))
 errors = []
-behaviours = sorted((root / 'artifacts').glob('*-api-behaviour.json'))
-scenarios = sorted((root / 'artifacts').glob('*-acceptance-scenarios.json'))
+behaviours = sorted(output.glob('*-api-behaviour.json'))
+scenarios = sorted(output.glob('*-acceptance-scenarios.json'))
 if not behaviours: errors.append('no *-api-behaviour.json files')
 if not scenarios: errors.append('no *-acceptance-scenarios.json files')
 for path in behaviours:

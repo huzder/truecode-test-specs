@@ -31,21 +31,19 @@ jobs:
           if [ -n "$latest" ]; then
             git show "$latest:openapi.json" > "$previous" 2>/dev/null || git show "$latest:artifacts/openapi.json" > "$previous" 2>/dev/null || rm -f "$previous"
           fi
-          python3 scripts/contract_version.py --current artifacts/openapi.json --previous "$previous" --latest-tag "$latest" --metadata artifacts/release-metadata.json
-          version=$(python3 -c 'import json; print(json.load(open("artifacts/release-metadata.json"))["version"])')
-          tag=$(python3 -c 'import json; print(json.load(open("artifacts/release-metadata.json"))["tag"])')
-          previous_version=$(python3 -c 'import json; print(json.load(open("artifacts/release-metadata.json")).get("previousVersion") or "legacy")')
+          python3 scripts/contract_version.py --current openapi.json --previous "$previous" --latest-tag "$latest" --metadata release-metadata.json
+          version=$(python3 -c 'import json; print(json.load(open("release-metadata.json"))["version"])')
+          tag=$(python3 -c 'import json; print(json.load(open("release-metadata.json"))["tag"])')
+          previous_version=$(python3 -c 'import json; print(json.load(open("release-metadata.json")).get("previousVersion") or "legacy")')
           previous_version=${previous_version#v}
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "previous_version=$previous_version" >> "$GITHUB_OUTPUT"
       - name: Save tagged contract files
         run: |
-          cp artifacts/openapi.json openapi.json
-          cp artifacts/acceptance.postman_collection.json postmancollection.json
           git config user.name 'contracts-release[bot]'
           git config user.email 'contracts-release[bot]@users.noreply.github.com'
-          git add openapi.json postmancollection.json artifacts/openapi.json artifacts/acceptance.postman_collection.json artifacts/release-metadata.json
+          git add openapi.json postmancollection.json release-metadata.json
           if ! git diff --cached --quiet; then
             git commit -m "release: contract ${{ steps.version.outputs.tag }} [skip ci]"
             git push origin HEAD:main
@@ -76,19 +74,21 @@ jobs:
           fi
           if [ -d pages/current ]; then mv pages/current "pages/${PREVIOUS_VERSION}"; fi
           mkdir -p pages/current
-          cp artifacts/openapi.json pages/current/openapi.json
-          cp artifacts/acceptance.postman_collection.json pages/current/postmancollection.json
-          cp artifacts/release-metadata.json pages/current/release-metadata.json
+          cp openapi.json pages/current/openapi.json
+          cp postmancollection.json pages/current/postmancollection.json
+          cp release-metadata.json pages/current/release-metadata.json
           python3 - <<'PY'
           import json
           import shutil
           from pathlib import Path
-          data = json.loads(Path('artifacts/release-metadata.json').read_text())
+          data = json.loads(Path('release-metadata.json').read_text())
           lines = [f"# Contract {data['tag']}", '', f"Bump: **{data['bump']}**", '', '## Changes', '']
           lines += [f'- {item}' for item in data['changes']]
-          lines += ['', '## Artifacts', '', '- [OpenAPI](openapi.json)', '- [Postman collection](postmancollection.json)']
+          lines += ['', '## Artifacts', '', '- [Swagger UI](openapi.html)', '- [OpenAPI JSON](openapi.json)', '- [Postman collection](postmancollection.json)']
           Path('pages/current/changes.md').write_text('\n'.join(lines) + '\n')
-          Path('pages/current/index.html').write_text(f'<h1>Contract {data["tag"]}</h1><p><a href="openapi.json">OpenAPI</a> · <a href="postmancollection.json">Postman</a> · <a href="changes.md">Changes</a></p>')
+          swagger = '''<!doctype html><html><head><meta charset="utf-8"><title>API contract</title><link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css"></head><body><div id="swagger-ui"></div><script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script><script>window.onload=()=>SwaggerUIBundle({url:'openapi.json',dom_id:'#swagger-ui'});</script></body></html>'''
+          Path('pages/current/openapi.html').write_text(swagger)
+          Path('pages/current/index.html').write_text(f'<h1>Contract {data["tag"]}</h1><p><a href="openapi.html">Swagger UI</a> · <a href="openapi.json">OpenAPI JSON</a> · <a href="postmancollection.json">Postman</a> · <a href="changes.md">Changes</a></p>')
           version_dir = Path('pages') / data['version']
           if version_dir.exists():
               shutil.rmtree(version_dir)
@@ -96,7 +96,7 @@ jobs:
           versions = sorted((p.name for p in Path('pages').iterdir() if p.is_dir() and __import__('re').fullmatch(r'\d+\.\d+\.\d+', p.name)), reverse=True)
           options = [f'<option value="current/index.html">current — {data["version"]}</option>'] + [f'<option value="{v}/index.html">{v}</option>' for v in versions]
           changes = ''.join(f'<li>{item}</li>' for item in data['changes'])
-          Path('pages/index.html').write_text('<!doctype html><meta charset="utf-8"><title>API contract</title><h1>API contract</h1>' + f'<p>Актуальная версия: <strong>{data["version"]}</strong> ({data["bump"]})</p><label>Версия: <select onchange="location.href=this.value">{"".join(options)}</select></label><h2>Изменения</h2><ul>{changes}</ul><p><a href="current/openapi.json">OpenAPI</a> · <a href="current/postmancollection.json">Postman</a> · <a href="current/changes.md">Подробнее</a></p>')
+          Path('pages/index.html').write_text('<!doctype html><meta charset="utf-8"><title>API contract</title><h1>API contract</h1>' + f'<p>Актуальная версия: <strong>{data["version"]}</strong> ({data["bump"]})</p><label>Версия: <select onchange="location.href=this.value">{"".join(options)}</select></label><h2>Изменения</h2><ul>{changes}</ul><p><a href="current/openapi.html">Swagger UI</a> · <a href="current/openapi.json">OpenAPI JSON</a> · <a href="current/postmancollection.json">Postman</a> · <a href="current/changes.md">Подробнее</a></p>')
           PY
           touch pages/.nojekyll
           git -C pages config user.name 'contracts-release[bot]'

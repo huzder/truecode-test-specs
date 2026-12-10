@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Deterministic fallback for feature API behaviour documents."""
 import json
+import os
 import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-out = root / 'artifacts'
+out = Path(os.environ.get('CONTRACT_OUTPUT_DIR', str(root / '.contract-work')))
 out.mkdir(parents=True, exist_ok=True)
 for path in sorted((root / 'features').glob('*/README.md')):
     text = path.read_text(encoding='utf-8')

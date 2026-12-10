@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build OpenAPI from per-feature API behaviour documents."""
 import json
+import os
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -16,7 +17,8 @@ def schema(value):
 
 paths = {}
 tags = []
-for source in sorted((root / 'artifacts').glob('*-api-behaviour.json')):
+output = Path(os.environ.get('CONTRACT_OUTPUT_DIR', str(root / '.contract-work')))
+for source in sorted(output.glob('*-api-behaviour.json')):
     behaviour = json.loads(source.read_text(encoding='utf-8'))
     endpoint = behaviour['endpoint']; method = endpoint['method'].lower(); path = endpoint['path']; feature = behaviour['feature']
     tags.append({'name': feature, 'description': behaviour.get('title', feature)})
@@ -35,6 +37,6 @@ for source in sorted((root / 'artifacts').glob('*-api-behaviour.json')):
     paths.setdefault(path, {})[method] = operation
 
 doc = {'openapi': '3.1.0', 'info': {'title': 'Acceptance API', 'version': 'generated', 'description': 'Generated from per-feature *-api-behaviour.json documents.'}, 'servers': [{'url': '{{baseUrl}}'}], 'tags': tags, 'security': [{'BearerAuth': []}], 'components': {'securitySchemes': {'BearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}}}, 'paths': paths}
-out = root / 'artifacts' / 'openapi.json'
+out = output / 'openapi.json'
 out.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f'generated OpenAPI from {len(paths)} feature endpoints')

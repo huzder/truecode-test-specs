@@ -10,6 +10,9 @@ permissions:
   pull-requests: write
   copilot-requests: write
 
+env:
+  CONTRACT_OUTPUT_DIR: .contract-work
+
 jobs:
   rebuild-and-auto-merge:
     if: github.event.pull_request.head.repo.full_name == github.repository
@@ -27,20 +30,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p artifacts
-          find artifacts -maxdepth 1 -type f \( -name '*-api-behaviour.json' -o -name '*-acceptance-scenarios.json' \) -delete
+          mkdir -p "$CONTRACT_OUTPUT_DIR"
+          find "$CONTRACT_OUTPUT_DIR" -mindepth 1 -maxdepth 1 -delete
           set +e
-          timeout --signal=TERM --kill-after=20s 120s copilot -p 'For every directory under features/*, read its README.md completely and create artifacts/%feature%-api-behaviour.json. Each file must describe endpoint method/path, request headers/query/path/body schemas, every response status with response headers/body schemas/examples, and a structured list of validation/domain rules. Use only facts from the feature README; never invent acceptanceCase/result fields. Write one valid JSON file per feature and modify no other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
+          timeout --signal=TERM --kill-after=20s 120s copilot -p 'For every directory under features/*, read its README.md completely and create .contract-work/%feature%-api-behaviour.json. Each file must describe endpoint method/path, request headers/query/path/body schemas, every response status with response headers/body schemas/examples, and a structured list of validation/domain rules. Use only facts from the feature README; never invent acceptanceCase/result fields. Write one valid JSON file per feature and modify no other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
           copilot_status=$?
           set -e
-          behaviour_count=$(find artifacts -maxdepth 1 -name '*-api-behaviour.json' | wc -l | tr -d ' ')
+          behaviour_count=$(find "$CONTRACT_OUTPUT_DIR" -maxdepth 1 -name '*-api-behaviour.json' | wc -l | tr -d ' ')
           if [ "$copilot_status" -ne 0 ] || [ "$behaviour_count" -ne 8 ]; then
             echo "Copilot did not produce all behaviour files (exit $copilot_status); using deterministic fallback."
             python3 scripts/generate_api_behaviour.py
           fi
           python3 - <<'PY'
           import json, pathlib
-          for path in pathlib.Path('artifacts').glob('*-api-behaviour.json'):
+          for path in pathlib.Path('.contract-work').glob('*-api-behaviour.json'):
               json.loads(path.read_text(encoding='utf-8'))
           PY
       - name: Generate OpenAPI from feature API behaviour
@@ -50,10 +53,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
-          timeout --signal=TERM --kill-after=20s 120s copilot -p 'For every artifacts/%feature%-api-behaviour.json and its source feature README.md, create artifacts/%feature%-acceptance-scenarios.json. Include every Given/When/Then acceptance scenario with id, request JSON, expected response JSON, status, headers, and structured assertions. Use openapi.json to align methods, paths, fields, and response codes. Do not add synthetic fields such as acceptanceCase or result. Write one valid JSON file per feature and modify no other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
+          timeout --signal=TERM --kill-after=20s 120s copilot -p 'For every .contract-work/%feature%-api-behaviour.json and its source feature README.md, create .contract-work/%feature%-acceptance-scenarios.json. Include every Given/When/Then acceptance scenario with id, request JSON, expected response JSON, status, headers, and structured assertions. Use .contract-work/openapi.json to align methods, paths, fields, and response codes. Do not add synthetic fields such as acceptanceCase or result. Write one valid JSON file per feature and modify no other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
           copilot_status=$?
           set -e
-          scenario_count=$(find artifacts -maxdepth 1 -name '*-acceptance-scenarios.json' | wc -l | tr -d ' ')
+          scenario_count=$(find "$CONTRACT_OUTPUT_DIR" -maxdepth 1 -name '*-acceptance-scenarios.json' | wc -l | tr -d ' ')
           if [ "$copilot_status" -ne 0 ] || [ "$scenario_count" -ne 8 ]; then
             echo "Copilot did not produce all scenario files (exit $copilot_status); using deterministic fallback."
             python3 scripts/generate_acceptance_scenarios.py
@@ -68,7 +71,10 @@ jobs:
         run: |
           git config user.name 'copilot[bot]'
           git config user.email 'copilot[bot]@users.noreply.github.com'
-          git add -A artifacts
+          cp .contract-work/openapi.json openapi.json
+          cp .contract-work/acceptance.postman_collection.json postmancollection.json
+          if [ -d artifacts ]; then git rm -r artifacts; fi
+          git add -A openapi.json postmancollection.json
           if ! git diff --cached --quiet; then git commit -m 'ci: rebuild acceptance cases and Postman collection'; git push origin "HEAD:${BRANCH}"; fi
       - name: Enable auto-merge after required review
         continue-on-error: true

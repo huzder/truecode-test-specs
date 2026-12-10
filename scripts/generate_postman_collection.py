@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 import json
+import os
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-openapi = json.loads((root / 'artifacts' / 'openapi.json').read_text(encoding='utf-8'))
-scenarios = [json.loads(path.read_text(encoding='utf-8')) for path in sorted((root / 'artifacts').glob('*-acceptance-scenarios.json'))]
+output = Path(os.environ.get('CONTRACT_OUTPUT_DIR', str(root / '.contract-work')))
+openapi = json.loads((output / 'openapi.json').read_text(encoding='utf-8'))
+scenarios = [json.loads(path.read_text(encoding='utf-8')) for path in sorted(output.glob('*-acceptance-scenarios.json'))]
 folders = []
 for feature in scenarios:
     items = []
@@ -24,6 +26,6 @@ for feature in scenarios:
     folders.append({'name': feature['feature'], 'description': f"Generated from {feature['source']}", 'item': items})
 
 collection = {'info': {'name': 'Acceptance tests (generated)', 'description': 'Generated from openapi.json and per-feature acceptance scenarios.', 'schema': 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json'}, 'auth': {'type': 'bearer', 'bearer': [{'key': 'token', 'value': '{{jwt}}', 'type': 'string'}]}, 'variable': [{'key': 'baseUrl', 'value': 'http://localhost:8080'}, {'key': 'jwt', 'value': ''}], 'item': folders}
-out = root / 'artifacts' / 'acceptance.postman_collection.json'
+out = output / 'acceptance.postman_collection.json'
 out.write_text(json.dumps(collection, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f"generated {sum(len(x['item']) for x in folders)} requests in {len(folders)} feature folders")
