@@ -28,7 +28,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           mkdir -p artifacts
-          copilot -p 'Read every feature README.md and generate artifacts/acceptance-cases.json. Include every acceptance scenario as an object with id, name, given, when, then, source. Preserve all numeric boundaries, statuses, error reasons, exceptions, and Russian wording. Output valid JSON only in the file. Do not modify any other files.' --model claude-haiku-4.5 --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
+          copilot -p 'Read every feature README.md and generate artifacts/acceptance-cases.json. Include every acceptance scenario as an object with id, name, given, when, then, source. Preserve all numeric boundaries, statuses, error reasons, exceptions, and Russian wording. Output valid JSON only in the file. Do not modify any other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
           python3 -m json.tool artifacts/acceptance-cases.json >/dev/null
       - name: Generate Postman collection from acceptance cases
         run: python3 scripts/generate_postman_collection.py
