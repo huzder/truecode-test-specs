@@ -1,8 +1,7 @@
 name: Publish contract version and GitHub Pages
 
 on:
-  pull_request:
-    types: [closed]
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -17,7 +16,7 @@ concurrency:
 
 jobs:
   release:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true }}
+    if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'release: contract ') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,7 +48,7 @@ jobs:
           git config user.email 'contracts-release[bot]@users.noreply.github.com'
           git add openapi.json postmancollection.json release-metadata.json
           if ! git diff --cached --quiet; then
-            git commit -m "release: contract ${{ steps.version.outputs.tag }} [skip ci]"
+            git commit -m "release: contract ${{ steps.version.outputs.tag }}"
             git push origin HEAD:main
           fi
           git tag -a "${{ steps.version.outputs.tag }}" -m "Contract release ${{ steps.version.outputs.version }}"

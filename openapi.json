@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Acceptance API",
-    "version": "1.0.0",
+    "version": "generated",
     "description": "Generated from per-feature *-api-behaviour.json documents."
   },
   "servers": [
