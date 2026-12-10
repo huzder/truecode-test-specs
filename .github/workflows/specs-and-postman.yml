@@ -1,109 +1,47 @@
-<<<<<<< Updated upstream
-name: Specs and acceptance collection
+name: Rebuild acceptance tests with Copilot
 
-on:
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches: [main]
-
-permissions:
-  contents: write
-  pull-requests: write
-
-jobs:
-  update-and-generate:
-    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
-=======
-name: Rebuild acceptance tests and merge PR
 on:
   pull_request:
     types: [opened, synchronize, reopened]
     branches: [main]
+
 permissions:
   contents: write
   pull-requests: write
+  copilot-requests: write
+
 jobs:
   rebuild-and-auto-merge:
     if: github.event.pull_request.head.repo.full_name == github.repository
->>>>>>> Stashed changes
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-<<<<<<< Updated upstream
-          token: ${{ secrets.CI_PR_TOKEN }}
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - name: Update specifications with private plugin
-        env:
-          DOCUMENT_TO_SPECS_COMMAND: ${{ vars.DOCUMENT_TO_SPECS_COMMAND }}
-        run: |
-          test -n "$DOCUMENT_TO_SPECS_COMMAND" || { echo 'Set repository variable DOCUMENT_TO_SPECS_COMMAND to the command exposed by Документ в спецификации'; exit 1; }
-          eval "$DOCUMENT_TO_SPECS_COMMAND"
-      - name: Generate Postman collection
-        run: python3 scripts/generate_postman_collection.py
-      - name: Create dependent generated PR
-        env:
-          GH_TOKEN: ${{ secrets.CI_PR_TOKEN }}
-          SOURCE_PR: ${{ github.event.pull_request.number }}
-        run: |
-          branch="ci/acceptance-${SOURCE_PR}"
-          git config user.name 'specs-ci[bot]'
-          git config user.email 'specs-ci[bot]@users.noreply.github.com'
-          git switch -C "$branch"
-          git add .
-          git diff --cached --quiet && exit 0
-          git commit -m "ci: update specs and acceptance collection for #${SOURCE_PR}"
-          git push --force origin "$branch"
-          existing=$(gh pr list --head "$branch" --base main --json number --jq '.[0].number')
-          if [ -z "$existing" ]; then
-            generated=$(gh pr create --base main --head "$branch" --title "Generated acceptance tests for #${SOURCE_PR}" --body "Depends on #${SOURCE_PR}. Merge this generated PR manually after review; the source PR will merge automatically afterward.")
-          else
-            generated="#$existing"
-          fi
-          gh pr comment "$SOURCE_PR" --body "Generated dependent PR: $generated"
-  merge-source-after-generated:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true
-    runs-on: ubuntu-latest
-    steps:
-      - name: Auto-merge source PR after generated PR
-        env:
-          GH_TOKEN: ${{ secrets.CI_PR_TOKEN }}
-          PR: ${{ github.event.pull_request.body }}
-        run: |
-          source=$(printf '%s' "$PR" | sed -n 's/.*Depends on #\([0-9][0-9]*\).*/\1/p')
-          test -n "$source" || { echo 'No dependent source PR marker'; exit 0; }
-          gh pr merge "$source" --squash --auto
-=======
           ref: ${{ github.event.pull_request.head.ref }}
-          token: ${{ secrets.CI_PR_TOKEN }}
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - name: Rebuild specifications with private plugin
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+      - name: Generate acceptance cases with Copilot
         env:
-          DOCUMENT_TO_SPECS_COMMAND: ${{ vars.DOCUMENT_TO_SPECS_COMMAND }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          test -n "$DOCUMENT_TO_SPECS_COMMAND" || { echo 'Set DOCUMENT_TO_SPECS_COMMAND'; exit 1; }
-          eval "$DOCUMENT_TO_SPECS_COMMAND"
-      - name: Generate acceptance-cases.json
-        run: python3 scripts/generate_acceptance_cases.py
+          mkdir -p artifacts
+          copilot -p 'Read every feature README.md and generate artifacts/acceptance-cases.json. Include every acceptance scenario as an object with id, name, given, when, then, source. Preserve all numeric boundaries, statuses, error reasons, exceptions, and Russian wording. Output valid JSON only in the file. Do not modify any other files.' --model gpt-5 --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
+          python3 -m json.tool artifacts/acceptance-cases.json >/dev/null
       - name: Generate Postman collection from acceptance cases
         run: python3 scripts/generate_postman_collection.py
-      - name: Commit generated results to the same PR
+      - name: Commit generated results to the PR
         env:
           BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
-          git config user.name 'specs-ci[bot]'
-          git config user.email 'specs-ci[bot]@users.noreply.github.com'
-          git add .
-          if ! git diff --cached --quiet; then
-            git commit -m 'ci: rebuild acceptance cases and Postman collection'
-            git push origin "HEAD:${BRANCH}"
-          fi
+          git config user.name 'copilot[bot]'
+          git config user.email 'copilot[bot]@users.noreply.github.com'
+          git add artifacts/acceptance-cases.json artifacts/acceptance.postman_collection.json
+          if ! git diff --cached --quiet; then git commit -m 'ci: rebuild acceptance cases and Postman collection'; git push origin "HEAD:${BRANCH}"; fi
       - name: Enable auto-merge after required review
         env:
-          GH_TOKEN: ${{ secrets.CI_PR_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
         run: gh pr merge "$PR" --auto --squash
->>>>>>> Stashed changes
