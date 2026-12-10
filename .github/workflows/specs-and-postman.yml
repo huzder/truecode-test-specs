@@ -28,8 +28,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           mkdir -p artifacts
-          copilot -p 'Read every feature README.md and generate artifacts/acceptance-cases.json. Include every acceptance scenario as an object with id, name, given, when, then, source. Preserve all numeric boundaries, statuses, error reasons, exceptions, and Russian wording. Output valid JSON only in the file. Do not modify any other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
-          python3 -m json.tool artifacts/acceptance-cases.json >/dev/null
+          copilot -p 'Read every feature README.md and generate artifacts/acceptance-cases.json. Each case must contain id, name, given, when, then, source, request, expected. request must contain method, path, headers, query, body. expected must contain integer status, headers, body, assertions. Fill request JSON and expected response JSON with concrete values from the acceptance criteria; assertions must list status, reason, fields, values, and invariants to verify. Preserve all numeric boundaries, error reasons, exceptions, and Russian wording. Output valid JSON only in the file. Do not modify any other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
+          python3 scripts/validate_acceptance_cases.py
       - name: Generate Postman collection from acceptance cases
         run: python3 scripts/generate_postman_collection.py
       - name: Generate OpenAPI documentation from acceptance cases
