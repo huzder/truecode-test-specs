@@ -51,6 +51,7 @@ jobs:
           git add artifacts/acceptance-cases.json artifacts/acceptance.postman_collection.json artifacts/openapi.json
           if ! git diff --cached --quiet; then git commit -m 'ci: rebuild acceptance cases and Postman collection'; git push origin "HEAD:${BRANCH}"; fi
       - name: Enable auto-merge after required review
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
