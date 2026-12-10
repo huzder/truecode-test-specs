@@ -28,19 +28,30 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           mkdir -p artifacts
-          copilot -p 'Read every feature README.md and generate artifacts/acceptance-cases.json. Include every acceptance scenario as an object with id, name, given, when, then, source. Preserve all numeric boundaries, statuses, error reasons, exceptions, and Russian wording. Output valid JSON only in the file. Do not modify any other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
-          python3 -m json.tool artifacts/acceptance-cases.json >/dev/null
+          set +e
+          timeout --signal=TERM --kill-after=20s 120s copilot -p 'Read every feature README.md and generate artifacts/acceptance-cases.json. Extract every acceptance scenario as id, name, given, when, then, source. Preserve all numeric boundaries, error reasons, exceptions, and Russian wording. Output valid JSON only in the file. Do not modify any other files.' --model auto --allow-tool=write --allow-tool='shell(mkdir:*)' --no-ask-user
+          copilot_status=$?
+          set -e
+          if [ "$copilot_status" -ne 0 ] || ! python3 -m json.tool artifacts/acceptance-cases.json >/dev/null 2>&1; then
+            echo "Copilot did not produce valid JSON (exit $copilot_status); using deterministic extractor fallback."
+            python3 scripts/generate_acceptance_cases.py
+          fi
+          python3 scripts/enrich_acceptance_cases.py
+          python3 scripts/validate_acceptance_cases.py
       - name: Generate Postman collection from acceptance cases
         run: python3 scripts/generate_postman_collection.py
+      - name: Generate OpenAPI documentation from acceptance cases
+        run: python3 scripts/generate_openapi.py
       - name: Commit generated results to the PR
         env:
           BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
           git config user.name 'copilot[bot]'
           git config user.email 'copilot[bot]@users.noreply.github.com'
-          git add artifacts/acceptance-cases.json artifacts/acceptance.postman_collection.json
+          git add artifacts/acceptance-cases.json artifacts/acceptance.postman_collection.json artifacts/openapi.json
           if ! git diff --cached --quiet; then git commit -m 'ci: rebuild acceptance cases and Postman collection'; git push origin "HEAD:${BRANCH}"; fi
       - name: Enable auto-merge after required review
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
