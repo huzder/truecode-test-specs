@@ -49,7 +49,7 @@ jobs:
           git config user.email 'contracts-release[bot]@users.noreply.github.com'
           git add openapi.json postmancollection.json release-metadata.json
           if ! git diff --cached --quiet; then
-            git commit -m "release: contract ${{ steps.version.outputs.tag }} [skip ci]"
+            git commit -m "release: contract ${{ steps.version.outputs.tag }}"
             git push origin HEAD:main
           fi
           git tag -a "${{ steps.version.outputs.tag }}" -m "Contract release ${{ steps.version.outputs.version }}"
