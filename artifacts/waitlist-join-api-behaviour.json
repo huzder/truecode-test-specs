@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "feature": "waitlist-join",
+  "title": "Встать в очередь на занятие",
+  "source": "features/waitlist-join/README.md",
+  "endpoint": {
+    "method": "POST",
+    "path": "/enrollments/waitlist"
+  },
+  "request": {
+    "headers": {},
+    "query": {},
+    "path": {},
+    "body": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "responses": {
+    "101": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "102": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "201": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "400": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "401": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "404": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "409": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "429": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  "rules": []
+}

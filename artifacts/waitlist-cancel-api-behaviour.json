@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "feature": "waitlist-cancel",
+  "title": "Уйти из очереди на занятие",
+  "source": "features/waitlist-cancel/README.md",
+  "endpoint": {
+    "method": "POST",
+    "path": "/enrollments/waitlist/{id}/cancel"
+  },
+  "request": {
+    "headers": {},
+    "query": {},
+    "path": {},
+    "body": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "400": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "401": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "404": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "429": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "501": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  "rules": []
+}

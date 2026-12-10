@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "feature": "room-load",
+  "source": "features/room-load/README.md",
+  "endpoint": {
+    "method": "GET",
+    "path": "/analytics/load"
+  },
+  "scenarios": [
+    {
+      "id": "RLD-01",
+      "name": "Суммы по дате и залу",
+      "given": "На дату `2026-10-01` в зале 11 два неотменённых занятия вместимостью 10 и 12. У первого активные брони на 2 и 1 место и отменённая на 4 места, у второго активная на 5 мест. В листе ожидания первого занятия есть запись на 8 мест.",
+      "when": "Администратор запрашивает `from=2026-10-01&to=2026-10-01`.",
+      "then": "`200`. В `items` одна строка с `date=\"2026-10-01\"`, данными зала 11, `classesCount=2`, `totalCapacity=22`, `bookedSeats=8`. Форма ответа точно соответствует контракту.",
+      "source": "features/room-load/README.md",
+      "request": {
+        "method": "GET",
+        "path": "/analytics/load",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [
+              "items"
+            ],
+            "fields": {},
+            "invariants": [
+              "`200`. В `items` одна строка с `date=\"2026-10-01\"`, данными зала 11, `classesCount=2`, `totalCapacity=22`, `bookedSeats=8`. Форма ответа точно соответствует контракту."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLD-02",
+      "name": "Порядок строк и отсутствие пустых групп",
+      "given": "В залах 22 и 11 есть занятия 1 октября, в зале 11 есть занятие 3 октября. На 2 октября занятий нет. В зале 33 нет занятий во всём периоде.",
+      "when": "Администратор запрашивает период с 1 по 3 октября.",
+      "then": "`200`. Пары (дата, зал) в порядке `(2026-10-01, 11)`, `(2026-10-01, 22)`, `(2026-10-03, 11)`. Строк для 2 октября и зала 33 нет.",
+      "source": "features/room-load/README.md",
+      "request": {
+        "method": "GET",
+        "path": "/analytics/load",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Пары (дата, зал) в порядке `(2026-10-01, 11)`, `(2026-10-01, 22)`, `(2026-10-03, 11)`. Строк для 2 октября и зала 33 нет."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLD-03",
+      "name": "Включение обеих дат и группировка по UTC",
+      "given": "В одном зале занятия начинаются 30 сентября в 23:59 UTC, 1 октября в 00:00 UTC, 2 октября в 13:00 UTC и 3 октября в 00:00 UTC. Первое длится до 1 октября. Начало последнего соответствует 2 октября 21:00 в UTC−03:00.",
+      "when": "Запросить `from=2026-10-01&to=2026-10-02`.",
+      "then": "`200`. Есть две строки за 1 и 2 октября по одному занятию в каждой. Занятия 30 сентября и 3 октября по UTC исключены.",
+      "source": "features/room-load/README.md",
+      "request": {
+        "method": "GET",
+        "path": "/analytics/load",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Есть две строки за 1 и 2 октября по одному занятию в каждой. Занятия 30 сентября и 3 октября по UTC исключены."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLD-04",
+      "name": "Исключение отменённых клубом занятий",
+      "given": "В зале 11 на дату есть неотменённое занятие вместимостью 9 с 2 активными местами и отменённое вместимостью 30 с 4 активными местами. В зале 22 на дату только отменённое занятие.",
+      "when": "Запросить сводку за эту дату без фильтра.",
+      "then": "`200`. Одна строка для зала 11 с `classesCount=1`, `totalCapacity=9`, `bookedSeats=2`. Строки для зала 22 нет.",
+      "source": "features/room-load/README.md",
+      "request": {
+        "method": "GET",
+        "path": "/analytics/load",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Одна строка для зала 11 с `classesCount=1`, `totalCapacity=9`, `bookedSeats=2`. Строки для зала 22 нет."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLD-05",
+      "name": "Занятие без активных броней",
+      "given": "В зале есть неотменённое занятие вместимостью 8 с единственной отменённой бронью.",
+      "when": "Запросить сводку за дату занятия.",
+      "then": "`200`. Строка присутствует с `classesCount=1`, `totalCapacity=8`, `bookedSeats=0`.",
+      "source": "features/room-load/README.md",
+      "request": {
+        "method": "GET",
+        "path": "/analytics/load",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Строка присутствует с `classesCount=1`, `totalCapacity=8`, `bookedSeats=0`."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLD-06",
+      "name": "Фильтр по известному залу",
+      "given": "В периоде есть занятия в залах 11 и 22.",
+      "when": "Передать `roomId=22`.",
+      "then": "`200`. Строки относятся только к залу 22 и учитывают только его занятия.",
+      "source": "features/room-load/README.md",
+      "request": {
+        "method": "GET",
+        "path": "/analytics/load",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Строки относятся только к залу 22 и учитывают только его занятия."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLD-07",
+      "name": "Неизвестный зал или пустой период",
+      "given": "В одном периоде есть занятия, зала 999 нет. В другом периоде занятий нет вообще.",
+      "when": "Запросить первый период с `roomId=999` и второй без фильтра.",
+      "then": "Оба ответа `200` с `items=[]`.",
+      "source": "features/room-load/README.md",
+      "request": {
+        "method": "GET",
+        "path": "/analytics/load",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Оба ответа `200` с `items=[]`."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLD-08",
+      "name": "Роль без доступа",
+      "given": "Пользователь с ролью `user` авторизован, параметры корректны.",
+      "when": "Запросить сводку.",
+      "then": "`403`, данные сводки не возвращаются.",
+      "source": "features/room-load/README.md",
+      "request": {
+        "method": "GET",
+        "path": "/analytics/load",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 403,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 403,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`403`, данные сводки не возвращаются."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLD-09",
+      "name": "Пропущенные или перепутанные даты",
+      "given": "Администратор авторизован.",
+      "when": "Поочерёдно опустить `from`, опустить `to` и передать `to` раньше `from`.",
+      "then": "Каждый запрос получает `400`.",
+      "source": "features/room-load/README.md",
+      "request": {
+        "method": "GET",
+        "path": "/analytics/load",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 400,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Каждый запрос получает `400`."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLD-10",
+      "name": "Тип даты и формат идентификатора",
+      "given": "Администратор авторизован, остальные параметры корректны.",
+      "when": "Проверить по отдельности `from=2026-10-01T00:00:00Z`, `to=2026-10-01T00:00:00`, `from=2026-02-30` и `roomId=abc`.",
+      "then": "Каждый запрос получает `400`. Моменты времени отклоняются как с явным смещением, так и без него.",
+      "source": "features/room-load/README.md",
+      "request": {
+        "method": "GET",
+        "path": "/analytics/load",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 400,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Каждый запрос получает `400`. Моменты времени отклоняются как с явным смещением, так и без него."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLD-11",
+      "name": "Сводка после записи и отмены",
+      "given": "В группе даты и зала одно неотменённое занятие вместимостью 8. Занято 3 места, очередь пуста, до начала больше двух часов. У клиента есть действующий абонемент.",
+      "when": "Администратор читает сводку. Клиент бронирует 2 места, администратор повторяет чтение. Клиент отменяет эту бронь, администратор снова читает сводку.",
+      "then": "`bookedSeats` последовательно равно 3, 5 и 3. Во всех трёх ответах `200`, `classesCount=1`, `totalCapacity=8`, дата и зал совпадают.",
+      "source": "features/room-load/README.md",
+      "request": {
+        "method": "GET",
+        "path": "/analytics/load",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`bookedSeats` последовательно равно 3, 5 и 3. Во всех трёх ответах `200`, `classesCount=1`, `totalCapacity=8`, дата и зал совпадают."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

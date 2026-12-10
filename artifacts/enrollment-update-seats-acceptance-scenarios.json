@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "feature": "enrollment-update-seats",
+  "source": "features/enrollment-update-seats/README.md",
+  "endpoint": {
+    "method": "POST",
+    "path": "/enrollments/{id}/seats"
+  },
+  "scenarios": [
+    {
+      "id": "EUS-01",
+      "name": "Увеличение на точную разницу",
+      "given": "В брони 2 места, ещё 2 места свободны. Остаток 2 посещения. Карточка была прочитана до изменения.",
+      "when": "Передать `seats: 4`, затем снова прочитать карточку.",
+      "then": "`200` с полной карточкой и `seats: 4`. Идентификатор и время создания прежние, свободных мест и посещений осталось 0. Следующее чтение возвращает актуальную карточку.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200` с полной карточкой и `seats: 4`. Идентификатор и время создания прежние, свободных мест и посещений осталось 0. Следующее чтение возвращает актуальную карточку."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-02",
+      "name": "Уменьшение до одного места",
+      "given": "В брони 3 места, на абонементе 4 посещения. Очередь пуста.",
+      "when": "Передать `seats: 1`.",
+      "then": "`200`, `seats: 1`, остаток 6. Освобождено 2 места.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `seats: 1`, остаток 6. Освобождено 2 места."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-03",
+      "name": "Уменьшение при просроченном или исчерпанном абонементе",
+      "given": "В брони 2 места. Независимые варианты — просроченный абонемент с положительным остатком, действующий с нулевым остатком, просроченный с нулевым остатком.",
+      "when": "Передать `seats: 1`.",
+      "then": "В каждом варианте `200`. Освобождено одно место и возвращено одно посещение.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `200`. Освобождено одно место и возвращено одно посещение."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-04",
+      "name": "Число мест совпадает при нулевом остатке",
+      "given": "В брони 2 места, занятие заполнено, абонемент истёк и остаток равен нулю.",
+      "when": "Передать `seats: 2`.",
+      "then": "`200` с текущей полной карточкой. Бронь, занятость и абонемент не изменились.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200` с текущей полной карточкой. Бронь, занятость и абонемент не изменились."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-05",
+      "name": "Недостаточно свободных мест",
+      "given": "В брони 2 места, ещё 1 место свободно. Доступно не менее 2 посещений.",
+      "when": "Передать `seats: 4`.",
+      "then": "`409`, `capacity-exceeded`.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 409,
+            "reasons": [
+              "capacity-exceeded"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, `capacity-exceeded`."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-06",
+      "name": "Недостаточно посещений",
+      "given": "В брони 2 места, ещё 2 места свободны. Остаток 1 посещение.",
+      "when": "Передать `seats: 4`.",
+      "then": "`409`, `pass-exhausted`.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 409,
+            "reasons": [
+              "pass-exhausted"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, `pass-exhausted`."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-07",
+      "name": "Увеличение в последний день абонемента",
+      "given": "В брони 1 место. `validUntil` совпадает с датой запроса в UTC, занятие пройдёт позднее. Доступно ещё одно место и посещение.",
+      "when": "Передать `seats: 2`.",
+      "then": "`200`, `seats: 2`. Списано одно посещение.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `seats: 2`. Списано одно посещение."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-08",
+      "name": "Увеличение после окончания абонемента",
+      "given": "В брони 1 место. Дата запроса в UTC позже `validUntil`. Мест и посещений достаточно.",
+      "when": "Передать `seats: 2`.",
+      "then": "`409`, `pass-expired`.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 409,
+            "reasons": [
+              "pass-expired"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, `pass-expired`."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-09",
+      "name": "Запрос в момент начала",
+      "given": "В брони 2 места. Текущее время равно `startsAt`.",
+      "when": "Отдельно передать `seats: 1`, `2` и `3`.",
+      "then": "В каждом варианте `409`, `class-started`.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 409,
+            "reasons": [
+              "class-started"
+            ],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `409`, `class-started`."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-10",
+      "name": "Занятие отменено клубом",
+      "given": "Занятие ещё не началось, клуб его отменил. В активной брони 2 места.",
+      "when": "Отдельно передать `seats: 1`, `2` и `3`.",
+      "then": "В каждом варианте `409`, `class-cancelled`.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 409,
+            "reasons": [
+              "class-cancelled"
+            ],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `409`, `class-cancelled`."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-11",
+      "name": "Бронь отменена клиентом",
+      "given": "Будущее занятие не отменено, у владельца отменённая бронь на 2 места.",
+      "when": "Отдельно передать `seats: 1`, `2` и `3`.",
+      "then": "В каждом варианте `409`, `enrollment-cancelled`.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 409,
+            "reasons": [
+              "enrollment-cancelled"
+            ],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `409`, `enrollment-cancelled`."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-12",
+      "name": "Бронь отсутствует или принадлежит другому клиенту",
+      "given": "Один `id` отсутствует в базе, другой относится к активной брони другого клиента.",
+      "when": "Отправить корректный запрос для каждого `id`.",
+      "then": "В каждом варианте `404`. Чужая бронь и абонемент владельца не меняются.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 404,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 404,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `404`. Чужая бронь и абонемент владельца не меняются."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-13",
+      "name": "Некорректные значения",
+      "given": "Бронь подходит для изменения. Варианты запускаются отдельно.",
+      "when": "Опустить `seats`, передать `0`, `-1`, `1.5`, `2147483648` или передать `abc` вместо `id` с корректным телом.",
+      "then": "В каждом варианте `400`.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 400,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `400`."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-14",
+      "name": "Повтор увеличения до того же размера",
+      "given": "Первый запрос увеличил бронь с 2 до 3 мест и списал одно посещение. Занятие ещё не началось.",
+      "when": "Повторить запрос с `seats: 3`.",
+      "then": "`200` с бронью на 3 места. Повторного списания нет.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200` с бронью на 3 места. Повторного списания нет."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "EUS-15",
+      "name": "Параллельные увеличения на последнее место",
+      "given": "У двух клиентов по активной брони на 1 место одного занятия. Осталось одно свободное место, у обоих достаточно посещений.",
+      "when": "Одновременно отправить для каждой брони `seats: 2`.",
+      "then": "Один `200`, один `409` с `capacity-exceeded`. Суммарная занятость достигает вместимости, одно посещение списано у победившего клиента.",
+      "source": "features/enrollment-update-seats/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/{id}/seats",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [
+              "capacity-exceeded"
+            ],
+            "fields": {},
+            "invariants": [
+              "Один `200`, один `409` с `capacity-exceeded`. Суммарная занятость достигает вместимости, одно посещение списано у победившего клиента."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

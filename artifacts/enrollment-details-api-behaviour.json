@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "feature": "enrollment-details",
+  "title": "Карточка брони",
+  "source": "features/enrollment-details/README.md",
+  "endpoint": {
+    "method": "GET",
+    "path": "/enrollments/{id}"
+  },
+  "request": {
+    "headers": {},
+    "query": {},
+    "path": {},
+    "body": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "400": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "401": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "404": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "429": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  "rules": []
+}

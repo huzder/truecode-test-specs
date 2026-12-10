@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "feature": "enrollment-update-seats",
+  "title": "Изменение числа мест в брони",
+  "source": "features/enrollment-update-seats/README.md",
+  "endpoint": {
+    "method": "POST",
+    "path": "/enrollments/{id}/seats"
+  },
+  "request": {
+    "headers": {},
+    "query": {},
+    "path": {},
+    "body": {
+      "type": "object",
+      "properties": {
+        "seats": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "400": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "401": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "404": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "409": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "429": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  "rules": []
+}

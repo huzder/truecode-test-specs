@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "feature": "room-load",
+  "title": "Загруженность залов",
+  "source": "features/room-load/README.md",
+  "endpoint": {
+    "method": "GET",
+    "path": "/analytics/load"
+  },
+  "request": {
+    "headers": {},
+    "query": {},
+    "path": {},
+    "body": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "400": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "401": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "403": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "429": {
+      "description": "Acceptance result from the feature contract.",
+      "body": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  },
+  "rules": []
+}

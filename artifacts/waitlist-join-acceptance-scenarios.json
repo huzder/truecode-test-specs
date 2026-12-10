@@ -1,0 +1,572 @@
+{
+  "version": 1,
+  "feature": "waitlist-join",
+  "source": "features/waitlist-join/README.md",
+  "endpoint": {
+    "method": "POST",
+    "path": "/enrollments/waitlist"
+  },
+  "scenarios": [
+    {
+      "id": "WJO-01",
+      "name": "Первая запись на заполненное занятие",
+      "given": "Будущее занятие `101`, вместимость 6, активные брони занимают 6 мест. Очередь пуста.",
+      "when": "Передать `classId: 101`, `seats: 1`.",
+      "then": "`201`, `classId: 101`, `seats: 1`, `position: 1`, числовой `id`, `createdAt` в UTC. Поля ответа точно по контракту. Появилась одна запись в очереди. Брони, занятые места и остатки посещений прежние.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 201,
+            "reasons": [
+              "id"
+            ],
+            "fields": {},
+            "invariants": [
+              "`201`, `classId: 101`, `seats: 1`, `position: 1`, числовой `id`, `createdAt` в UTC. Поля ответа точно по контракту. Появилась одна запись в очереди. Брони, занятые места и остатки посещений прежние."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-02",
+      "name": "Места для клиента и гостей",
+      "given": "Свободно 1 место, действующих записей клиента в очереди нет.",
+      "when": "Запросить 3 места.",
+      "then": "`201`, `seats: 3`. Запись сохраняет запрос на 3 места. Число свободных мест и остаток посещений прежние.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`, `seats: 3`. Запись сохраняет запрос на 3 места. Число свободных мест и остаток посещений прежние."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-03",
+      "name": "Мест ровно на весь запрос",
+      "given": "Свободно 2 места, занятие ещё не началось.",
+      "when": "Запросить 2 места.",
+      "then": "`409`, значение `reason` — `seats-available`. Бронь и запись в очереди не создаются.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 409,
+            "reasons": [
+              "reason",
+              "seats-available"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, значение `reason` — `seats-available`. Бронь и запись в очереди не создаются."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-04",
+      "name": "Есть активная бронь",
+      "given": "Клиент уже занимает 1 место активной бронью. Свободных мест нет.",
+      "when": "Запросить ещё 1 место через лист ожидания.",
+      "then": "`201`. Существующая бронь и её размер сохранены. Добавлена одна запись в очереди.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`. Существующая бронь и её размер сохранены. Добавлена одна запись в очереди."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-05",
+      "name": "Позиция среди тех, кто ещё ждёт",
+      "given": "Для занятия есть одна действующая запись и более ранняя запись клиента, ушедшего из очереди. У нового клиента действующей записи нет.",
+      "when": "Встать в очередь новым клиентом.",
+      "then": "`201`, `position: 2`. Ранее отменённая запись не учитывается.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`, `position: 2`. Ранее отменённая запись не учитывается."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-06",
+      "name": "Повторная постановка при действующей записи",
+      "given": "Клиент уже ждёт место на заполненное занятие.",
+      "when": "С новым ключом запросить ещё одно место на то же занятие.",
+      "then": "`409`, значение `reason` — `already-waiting`. Действующая запись сохраняет прежний размер и позицию.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 409,
+            "reasons": [
+              "reason",
+              "already-waiting"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, значение `reason` — `already-waiting`. Действующая запись сохраняет прежний размер и позицию."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-07",
+      "name": "Независимые очереди занятий",
+      "given": "Клиент ждёт места на занятии `101`. Занятие `102` заполнено и очередь на него пуста.",
+      "when": "Встать в очередь на `102`.",
+      "then": "`201`, `classId: 102`, `position: 1`. Запись на `101` сохраняется.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`, `classId: 102`, `position: 1`. Запись на `101` сохраняется."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-08",
+      "name": "Повторная постановка после ухода",
+      "given": "Клиент ушёл из очереди на заполненное занятие. Два других клиента продолжают ждать.",
+      "when": "С новым ключом снова встать в очередь.",
+      "then": "`201`, `position: 3`. Прежняя запись не занимает позицию.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`, `position: 3`. Прежняя запись не занимает позицию."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-09",
+      "name": "Момент начала занятия",
+      "given": "Неотменённое заполненное занятие начинается в `10:00:00Z`.",
+      "when": "В отдельных прогонах отправить запрос ровно в `10:00:00Z` и после этого момента.",
+      "then": "`409`, значение `reason` — `class-started`. Запись в очереди не добавлена.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 409,
+            "reasons": [
+              "reason",
+              "class-started"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, значение `reason` — `class-started`. Запись в очереди не добавлена."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-10",
+      "name": "Занятие отменено клубом",
+      "given": "Будущее заполненное занятие существует и помечено отменённым.",
+      "when": "Запросить место в очереди на него.",
+      "then": "`409`, значение `reason` — `class-cancelled`. Запись в очереди не добавлена.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 409,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 409,
+            "reasons": [
+              "reason",
+              "class-cancelled"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, значение `reason` — `class-cancelled`. Запись в очереди не добавлена."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-11",
+      "name": "Занятие отсутствует",
+      "given": "Числового `classId` нет в базе.",
+      "when": "Отправить запрос с этим идентификатором.",
+      "then": "`404`. Состояние не меняется.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 404,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 404,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`404`. Состояние не меняется."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-12",
+      "name": "Некорректное число мест",
+      "given": "Существующее заполненное занятие.",
+      "when": "Отдельно передать `seats: 0`, `-1`, `1.5`, `2147483648`, `null` и строку `\"abc\"`.",
+      "then": "`400` для каждого запроса. Запись в очереди не добавлена.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 400,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400` для каждого запроса. Запись в очереди не добавлена."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-13",
+      "name": "Некорректное тело или идентификатор",
+      "given": "Есть действительный JWT и ключ.",
+      "when": "В отдельных запросах пропустить тело, отправить невалидный JSON, пропустить `classId` или `seats`, передать `classId: \"abc\"` или `classId: 1.5`.",
+      "then": "`400` во всех вариантах. Запись в очереди не добавлена.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 400,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400` во всех вариантах. Запись в очереди не добавлена."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-14",
+      "name": "Некорректный ключ",
+      "given": "Корректное тело, занятие заполнено.",
+      "when": "В отдельных запросах опустить `Idempotency-Key`, передать пустое значение или пробелы.",
+      "then": "`400` во всех вариантах. Запись в очереди не добавлена.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 400,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400` во всех вариантах. Запись в очереди не добавлена."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-15",
+      "name": "Дополнительные поля и владелец",
+      "given": "У клиента А есть JWT. Клиент Б уже стоит в очереди на заполненное занятие.",
+      "when": "Клиент А передаёт корректное тело с дополнительным `userId` клиента Б.",
+      "then": "`201`, `position: 2`. Запись принадлежит клиенту А. Запись клиента Б не меняется. Дополнительное поле отсутствует в ответе.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`, `position: 2`. Запись принадлежит клиенту А. Запись клиента Б не меняется. Дополнительное поле отсутствует в ответе."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-16",
+      "name": "Параллельные постановки одного клиента",
+      "given": "Клиент ещё не стоит в очереди на заполненное занятие, лимит запросов не исчерпан.",
+      "when": "Одновременно отправить запросы с одним JWT и разными ключами на одно занятие.",
+      "then": "Один `201`, остальные `409` со значением `reason` `already-waiting`. Действует одна запись, места и посещения сохранены.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 201,
+            "reasons": [
+              "reason",
+              "already-waiting"
+            ],
+            "fields": {},
+            "invariants": [
+              "Один `201`, остальные `409` со значением `reason` `already-waiting`. Действует одна запись, места и посещения сохранены."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "WJO-17",
+      "name": "Очередность при освобождении места",
+      "given": "На занятии нет свободных мест. Клиент А встал в очередь за 1 местом в `09:00Z`, Б за 1 местом в `09:01Z`. Оба абонемента действуют, у каждого есть посещения.",
+      "when": "Владелец активной брони отменяет бронь на 1 место до начала занятия.",
+      "then": "К завершению отмены у А есть активная бронь на 1 место и списано 1 посещение. Б остаётся в очереди первым и сохраняет остаток посещений. Вместимость соблюдена.",
+      "source": "features/waitlist-join/README.md",
+      "request": {
+        "method": "POST",
+        "path": "/enrollments/waitlist",
+        "headers": {},
+        "query": {},
+        "body": {}
+      },
+      "expected": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {},
+        "assertions": [
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "К завершению отмены у А есть активная бронь на 1 место и списано 1 посещение. Б остаётся в очереди первым и сохраняет остаток посещений. Вместимость соблюдена."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
