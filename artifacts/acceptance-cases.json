@@ -13,21 +13,25 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-01"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-01",
-          "result": "`200` с `refundedVisits: 2`. Освободилось 2 места, остаток 6, в карточке `cancelled` и `seats: 2`. Вторая бронь сохранилась."
-        },
+        "body": {},
         "assertions": [
-          "`200` с `refundedVisits: 2`. Освободилось 2 места, остаток 6, в карточке `cancelled` и `seats: 2`. Вторая бронь сохранилась."
+          {
+            "status": 200,
+            "reasons": [
+              "cancelled"
+            ],
+            "fields": {},
+            "invariants": [
+              "`200` с `refundedVisits: 2`. Освободилось 2 места, остаток 6, в карточке `cancelled` и `seats: 2`. Вторая бронь сохранилась."
+            ]
+          }
         ]
       }
     },
@@ -43,21 +47,23 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-02"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-02",
-          "result": "`200`, `refundedVisits: 2`. Оба места освобождены."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `refundedVisits: 2`. Оба места освобождены."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `refundedVisits: 2`. Оба места освобождены."
+            ]
+          }
         ]
       }
     },
@@ -73,21 +79,23 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-03"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-03",
-          "result": "`200`, `refundedVisits: 0`. Бронь отменена, два места свободны, остаток посещений прежний."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `refundedVisits: 0`. Бронь отменена, два места свободны, остаток посещений прежний."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `refundedVisits: 0`. Бронь отменена, два места свободны, остаток посещений прежний."
+            ]
+          }
         ]
       }
     },
@@ -103,21 +111,25 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-04"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-04",
-          "result": "В обоих случаях `409`, `class-started`."
-        },
+        "body": {},
         "assertions": [
-          "В обоих случаях `409`, `class-started`."
+          {
+            "status": 409,
+            "reasons": [
+              "class-started"
+            ],
+            "fields": {},
+            "invariants": [
+              "В обоих случаях `409`, `class-started`."
+            ]
+          }
         ]
       }
     },
@@ -133,21 +145,25 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-05"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-05",
-          "result": "`200`, `refundedVisits: 2`, статус `cancelled`. Два посещения возвращены после запроса владельца."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `refundedVisits: 2`, статус `cancelled`. Два посещения возвращены после запроса владельца."
+          {
+            "status": 200,
+            "reasons": [
+              "cancelled"
+            ],
+            "fields": {},
+            "invariants": [
+              "`200`, `refundedVisits: 2`, статус `cancelled`. Два посещения возвращены после запроса владельца."
+            ]
+          }
         ]
       }
     },
@@ -163,21 +179,23 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-06"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-06",
-          "result": "`200`, `refundedVisits: 2`. Остаток стал 2, срок действия остался прежним."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `refundedVisits: 2`. Остаток стал 2, срок действия остался прежним."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `refundedVisits: 2`. Остаток стал 2, срок действия остался прежним."
+            ]
+          }
         ]
       }
     },
@@ -193,21 +211,26 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-07"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-07",
-          "result": "`200` с тем же `id`, `cancelled` и `refundedVisits: 2`. Дополнительного возврата или изменения занятости нет."
-        },
+        "body": {},
         "assertions": [
-          "`200` с тем же `id`, `cancelled` и `refundedVisits: 2`. Дополнительного возврата или изменения занятости нет."
+          {
+            "status": 200,
+            "reasons": [
+              "id",
+              "cancelled"
+            ],
+            "fields": {},
+            "invariants": [
+              "`200` с тем же `id`, `cancelled` и `refundedVisits: 2`. Дополнительного возврата или изменения занятости нет."
+            ]
+          }
         ]
       }
     },
@@ -223,21 +246,23 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-08"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-08",
-          "result": "`200` с тем же телом. Состояние не меняется."
-        },
+        "body": {},
         "assertions": [
-          "`200` с тем же телом. Состояние не меняется."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200` с тем же телом. Состояние не меняется."
+            ]
+          }
         ]
       }
     },
@@ -253,21 +278,23 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-09"
-        }
+        "body": {}
       },
       "expected": {
         "status": 404,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-09",
-          "result": "В обоих случаях `404`. Чужая бронь и остаток её владельца не меняются."
-        },
+        "body": {},
         "assertions": [
-          "В обоих случаях `404`. Чужая бронь и остаток её владельца не меняются."
+          {
+            "status": 404,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "В обоих случаях `404`. Чужая бронь и остаток её владельца не меняются."
+            ]
+          }
         ]
       }
     },
@@ -283,21 +310,23 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-10"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-10",
-          "result": "`400`."
-        },
+        "body": {},
         "assertions": [
-          "`400`."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400`."
+            ]
+          }
         ]
       }
     },
@@ -313,21 +342,23 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-11"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-11",
-          "result": "`200`, `refundedVisits: 0`. У первого ожидающего появилась активная бронь на 1 место, одно посещение списано и его запись выбыла из числа ожидающих. Второй остался первым в очереди, его посещения не списаны."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `refundedVisits: 0`. У первого ожидающего появилась активная бронь на 1 место, одно посещение списано и его запись выбыла из числа ожидающих. Второй остался первым в очереди, его посещения не списаны."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `refundedVisits: 0`. У первого ожидающего появилась активная бронь на 1 место, одно посещение списано и его запись выбыла из числа ожидающих. Второй остался первым в очереди, его посещения не списаны."
+            ]
+          }
         ]
       }
     },
@@ -343,21 +374,23 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-11a"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-11a",
-          "result": "`200`, `refundedVisits: 0`. У второго ожидающего появилась активная бронь на 3 места, 3 посещение списано и его запись выбыла из числа ожидающих. Первый остался первым в очереди, его посещения не списаны."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `refundedVisits: 0`. У второго ожидающего появилась активная бронь на 3 места, 3 посещение списано и его запись выбыла из числа ожидающих. Первый остался первым в очереди, его посещения не списаны."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `refundedVisits: 0`. У второго ожидающего появилась активная бронь на 3 места, 3 посещение списано и его запись выбыла из числа ожидающих. Первый остался первым в очереди, его посещения не списаны."
+            ]
+          }
         ]
       }
     },
@@ -373,21 +406,23 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-12"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-12",
-          "result": "`200`, `refundedVisits: 3`. Обе новые активные брони появились в этой операции, посещения списаны на 2 и 1 соответственно. Отменённая бронь освободила ровно 3 места."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `refundedVisits: 3`. Обе новые активные брони появились в этой операции, посещения списаны на 2 и 1 соответственно. Отменённая бронь освободила ровно 3 места."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `refundedVisits: 3`. Обе новые активные брони появились в этой операции, посещения списаны на 2 и 1 соответственно. Отменённая бронь освободила ровно 3 места."
+            ]
+          }
         ]
       }
     },
@@ -403,21 +438,23 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-13"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-13",
-          "result": "`200`, `refundedVisits: 0`. Место получает клиент с действующей записью в очереди. У ушедшего клиента нет новой брони и списания."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `refundedVisits: 0`. Место получает клиент с действующей записью в очереди. У ушедшего клиента нет новой брони и списания."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `refundedVisits: 0`. Место получает клиент с действующей записью в очереди. У ушедшего клиента нет новой брони и списания."
+            ]
+          }
         ]
       }
     },
@@ -433,21 +470,23 @@
         "path": "/enrollments/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECA-14"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECA-14",
-          "result": "Оба ответа `200` совпадают, `refundedVisits: 1`. Владелец получил одно посещение, первое место выдано один раз, второй клиент остался в очереди. Вместимость не превышена."
-        },
+        "body": {},
         "assertions": [
-          "Оба ответа `200` совпадают, `refundedVisits: 1`. Владелец получил одно посещение, первое место выдано один раз, второй клиент остался в очереди. Вместимость не превышена."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Оба ответа `200` совпадают, `refundedVisits: 1`. Владелец получил одно посещение, первое место выдано один раз, второй клиент остался в очереди. Вместимость не превышена."
+            ]
+          }
         ]
       }
     },
@@ -463,21 +502,23 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-01"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-01",
-          "result": "`201` с полями контракта. У клиента одна новая активная бронь на 1 место, свободно 4, остаток 3."
-        },
+        "body": {},
         "assertions": [
-          "`201` с полями контракта. У клиента одна новая активная бронь на 1 место, свободно 4, остаток 3."
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201` с полями контракта. У клиента одна новая активная бронь на 1 место, свободно 4, остаток 3."
+            ]
+          }
         ]
       }
     },
@@ -493,21 +534,23 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-02"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-02",
-          "result": "`201`. Бронь занимает 3 места, свободных мест и посещений остаётся 0. Отменённые брони в занятость не входят."
-        },
+        "body": {},
         "assertions": [
-          "`201`. Бронь занимает 3 места, свободных мест и посещений остаётся 0. Отменённые брони в занятость не входят."
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`. Бронь занимает 3 места, свободных мест и посещений остаётся 0. Отменённые брони в занятость не входят."
+            ]
+          }
         ]
       }
     },
@@ -523,21 +566,25 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-03"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-03",
-          "result": "`201` с другим `id`. Первая бронь сохраняется, вторая занимает ещё 2 места и списывает 2 посещения."
-        },
+        "body": {},
         "assertions": [
-          "`201` с другим `id`. Первая бронь сохраняется, вторая занимает ещё 2 места и списывает 2 посещения."
+          {
+            "status": 201,
+            "reasons": [
+              "id"
+            ],
+            "fields": {},
+            "invariants": [
+              "`201` с другим `id`. Первая бронь сохраняется, вторая занимает ещё 2 места и списывает 2 посещения."
+            ]
+          }
         ]
       }
     },
@@ -553,21 +600,25 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-04"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-04",
-          "result": "`409`, `capacity-exceeded`. Запись в очереди не появляется."
-        },
+        "body": {},
         "assertions": [
-          "`409`, `capacity-exceeded`. Запись в очереди не появляется."
+          {
+            "status": 409,
+            "reasons": [
+              "capacity-exceeded"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, `capacity-exceeded`. Запись в очереди не появляется."
+            ]
+          }
         ]
       }
     },
@@ -583,21 +634,25 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-05"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-05",
-          "result": "`409`, `pass-exhausted`."
-        },
+        "body": {},
         "assertions": [
-          "`409`, `pass-exhausted`."
+          {
+            "status": 409,
+            "reasons": [
+              "pass-exhausted"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, `pass-exhausted`."
+            ]
+          }
         ]
       }
     },
@@ -613,21 +668,23 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-06"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-06",
-          "result": "`201`. Списано одно посещение."
-        },
+        "body": {},
         "assertions": [
-          "`201`. Списано одно посещение."
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`. Списано одно посещение."
+            ]
+          }
         ]
       }
     },
@@ -643,21 +700,25 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-07"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-07",
-          "result": "`409`, `pass-expired`."
-        },
+        "body": {},
         "assertions": [
-          "`409`, `pass-expired`."
+          {
+            "status": 409,
+            "reasons": [
+              "pass-expired"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, `pass-expired`."
+            ]
+          }
         ]
       }
     },
@@ -673,21 +734,25 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-08"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-08",
-          "result": "`409`, `class-started`."
-        },
+        "body": {},
         "assertions": [
-          "`409`, `class-started`."
+          {
+            "status": 409,
+            "reasons": [
+              "class-started"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, `class-started`."
+            ]
+          }
         ]
       }
     },
@@ -703,21 +768,25 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-09"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-09",
-          "result": "`409`, `class-cancelled`."
-        },
+        "body": {},
         "assertions": [
-          "`409`, `class-cancelled`."
+          {
+            "status": 409,
+            "reasons": [
+              "class-cancelled"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, `class-cancelled`."
+            ]
+          }
         ]
       }
     },
@@ -733,21 +802,23 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-10"
-        }
+        "body": {}
       },
       "expected": {
         "status": 404,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-10",
-          "result": "`404`."
-        },
+        "body": {},
         "assertions": [
-          "`404`."
+          {
+            "status": 404,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`404`."
+            ]
+          }
         ]
       }
     },
@@ -763,21 +834,23 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-11"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-11",
-          "result": "`400` в каждом варианте."
-        },
+        "body": {},
         "assertions": [
-          "`400` в каждом варианте."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400` в каждом варианте."
+            ]
+          }
         ]
       }
     },
@@ -793,21 +866,23 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-12"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-12",
-          "result": "`400` в каждом варианте."
-        },
+        "body": {},
         "assertions": [
-          "`400` в каждом варианте."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400` в каждом варианте."
+            ]
+          }
         ]
       }
     },
@@ -823,21 +898,25 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-13"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-13",
-          "result": "Два `201` с разными `id`, две активные брони и два списанных посещения."
-        },
+        "body": {},
         "assertions": [
-          "Два `201` с разными `id`, две активные брони и два списанных посещения."
+          {
+            "status": 201,
+            "reasons": [
+              "id"
+            ],
+            "fields": {},
+            "invariants": [
+              "Два `201` с разными `id`, две активные брони и два списанных посещения."
+            ]
+          }
         ]
       }
     },
@@ -853,21 +932,25 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-14"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-14",
-          "result": "`201` с тем же телом, в том числе `id` и `createdAt`. Сохраняется одна бронь и одно списание."
-        },
+        "body": {},
         "assertions": [
-          "`201` с тем же телом, в том числе `id` и `createdAt`. Сохраняется одна бронь и одно списание."
+          {
+            "status": 201,
+            "reasons": [
+              "id"
+            ],
+            "fields": {},
+            "invariants": [
+              "`201` с тем же телом, в том числе `id` и `createdAt`. Сохраняется одна бронь и одно списание."
+            ]
+          }
         ]
       }
     },
@@ -883,21 +966,23 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-15"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-15",
-          "result": "Оба ответа `201` содержат первоначальное тело одной брони. Создана одна бронь и списано одно посещение."
-        },
+        "body": {},
         "assertions": [
-          "Оба ответа `201` содержат первоначальное тело одной брони. Создана одна бронь и списано одно посещение."
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Оба ответа `201` содержат первоначальное тело одной брони. Создана одна бронь и списано одно посещение."
+            ]
+          }
         ]
       }
     },
@@ -913,21 +998,25 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-16"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-16",
-          "result": "Один `201`, один `409` с `capacity-exceeded`. Посещение списано только у получившего место."
-        },
+        "body": {},
         "assertions": [
-          "Один `201`, один `409` с `capacity-exceeded`. Посещение списано только у получившего место."
+          {
+            "status": 201,
+            "reasons": [
+              "capacity-exceeded"
+            ],
+            "fields": {},
+            "invariants": [
+              "Один `201`, один `409` с `capacity-exceeded`. Посещение списано только у получившего место."
+            ]
+          }
         ]
       }
     },
@@ -943,21 +1032,25 @@
         "path": "/enrollments",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "ECR-17"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "ECR-17",
-          "result": "Один `201`, один `409` с `pass-exhausted`. Остаток 0, место занято только на одном занятии."
-        },
+        "body": {},
         "assertions": [
-          "Один `201`, один `409` с `pass-exhausted`. Остаток 0, место занято только на одном занятии."
+          {
+            "status": 201,
+            "reasons": [
+              "pass-exhausted"
+            ],
+            "fields": {},
+            "invariants": [
+              "Один `201`, один `409` с `pass-exhausted`. Остаток 0, место занято только на одном занятии."
+            ]
+          }
         ]
       }
     },
@@ -973,21 +1066,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-01"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-01",
-          "result": "`200`. Поля и вложенность точно соответствуют контракту. `status=active`, `seats=2`, `class.isCancelled=false`, `pass.remainingVisits=7`, `pass.validUntil=\"2026-10-01\"`. Зал соответствует занятию, `createdAt` и `startsAt` соответствуют сохранённым моментам в UTC."
-        },
+        "body": {},
         "assertions": [
-          "`200`. Поля и вложенность точно соответствуют контракту. `status=active`, `seats=2`, `class.isCancelled=false`, `pass.remainingVisits=7`, `pass.validUntil=\"2026-10-01\"`. Зал соответствует занятию, `createdAt` и `startsAt` соответствуют сохранённым моментам в UTC."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Поля и вложенность точно соответствуют контракту. `status=active`, `seats=2`, `class.isCancelled=false`, `pass.remainingVisits=7`, `pass.validUntil=\"2026-10-01\"`. Зал соответствует занятию, `createdAt` и `startsAt` соответствуют сохранённым моментам в UTC."
+            ]
+          }
         ]
       }
     },
@@ -1003,21 +1098,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-02"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-02",
-          "result": "`200`. Возвращается полная карточка с `status=cancelled`, `seats=3` и `class.isCancelled=false`."
-        },
+        "body": {},
         "assertions": [
-          "`200`. Возвращается полная карточка с `status=cancelled`, `seats=3` и `class.isCancelled=false`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Возвращается полная карточка с `status=cancelled`, `seats=3` и `class.isCancelled=false`."
+            ]
+          }
         ]
       }
     },
@@ -1033,21 +1130,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-03"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-03",
-          "result": "`200`. `class.isCancelled=true`, `status=active`. Данные занятия и зала присутствуют, остаток посещений соответствует текущему абонементу."
-        },
+        "body": {},
         "assertions": [
-          "`200`. `class.isCancelled=true`, `status=active`. Данные занятия и зала присутствуют, остаток посещений соответствует текущему абонементу."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. `class.isCancelled=true`, `status=active`. Данные занятия и зала присутствуют, остаток посещений соответствует текущему абонементу."
+            ]
+          }
         ]
       }
     },
@@ -1063,21 +1162,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-04"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-04",
-          "result": "`200`. Карточка содержит сохранённый статус и фактические `pass.remainingVisits=0` и `pass.validUntil`."
-        },
+        "body": {},
         "assertions": [
-          "`200`. Карточка содержит сохранённый статус и фактические `pass.remainingVisits=0` и `pass.validUntil`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Карточка содержит сохранённый статус и фактические `pass.remainingVisits=0` и `pass.validUntil`."
+            ]
+          }
         ]
       }
     },
@@ -1093,21 +1194,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-05"
-        }
+        "body": {}
       },
       "expected": {
         "status": 404,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-05",
-          "result": "`404`, без данных карточки."
-        },
+        "body": {},
         "assertions": [
-          "`404`, без данных карточки."
+          {
+            "status": 404,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`404`, без данных карточки."
+            ]
+          }
         ]
       }
     },
@@ -1123,21 +1226,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-06"
-        }
+        "body": {}
       },
       "expected": {
         "status": 404,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-06",
-          "result": "В обоих случаях `404`, данные карточки А не раскрываются."
-        },
+        "body": {},
         "assertions": [
-          "В обоих случаях `404`, данные карточки А не раскрываются."
+          {
+            "status": 404,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "В обоих случаях `404`, данные карточки А не раскрываются."
+            ]
+          }
         ]
       }
     },
@@ -1153,21 +1258,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-07"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-07",
-          "result": "`400`."
-        },
+        "body": {},
         "assertions": [
-          "`400`."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400`."
+            ]
+          }
         ]
       }
     },
@@ -1183,21 +1290,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-08"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-08",
-          "result": "`200`, `seats=3`, `pass.remainingVisits=6`. Идентификатор, `createdAt` и `status=active` сохранены."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `seats=3`, `pass.remainingVisits=6`. Идентификатор, `createdAt` и `status=active` сохранены."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `seats=3`, `pass.remainingVisits=6`. Идентификатор, `createdAt` и `status=active` сохранены."
+            ]
+          }
         ]
       }
     },
@@ -1213,21 +1322,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-09"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-09",
-          "result": "`200`, `status=cancelled`, `seats=2`, `pass.remainingVisits=9`."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `status=cancelled`, `seats=2`, `pass.remainingVisits=9`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `status=cancelled`, `seats=2`, `pass.remainingVisits=9`."
+            ]
+          }
         ]
       }
     },
@@ -1243,21 +1354,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-10"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-10",
-          "result": "`200`, поля первой брони сохранены и `pass.remainingVisits=5`."
-        },
+        "body": {},
         "assertions": [
-          "`200`, поля первой брони сохранены и `pass.remainingVisits=5`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, поля первой брони сохранены и `pass.remainingVisits=5`."
+            ]
+          }
         ]
       }
     },
@@ -1273,21 +1386,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-11"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-11",
-          "result": "`200`, статус и размер первой брони сохранены и `pass.remainingVisits=9`."
-        },
+        "body": {},
         "assertions": [
-          "`200`, статус и размер первой брони сохранены и `pass.remainingVisits=9`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, статус и размер первой брони сохранены и `pass.remainingVisits=9`."
+            ]
+          }
         ]
       }
     },
@@ -1303,21 +1418,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-12"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-12",
-          "result": "`200`, данные прежней брони сохранены и `pass.remainingVisits=6` вследствие создания новой активной брони при отмене Б."
-        },
+        "body": {},
         "assertions": [
-          "`200`, данные прежней брони сохранены и `pass.remainingVisits=6` вследствие создания новой активной брони при отмене Б."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, данные прежней брони сохранены и `pass.remainingVisits=6` вследствие создания новой активной брони при отмене Б."
+            ]
+          }
         ]
       }
     },
@@ -1333,21 +1450,23 @@
         "path": "/enrollments/{id}",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EDE-13"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EDE-13",
-          "result": "`200`, статус и размер первой брони сохранены и `pass.remainingVisits=6`."
-        },
+        "body": {},
         "assertions": [
-          "`200`, статус и размер первой брони сохранены и `pass.remainingVisits=6`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, статус и размер первой брони сохранены и `pass.remainingVisits=6`."
+            ]
+          }
         ]
       }
     },
@@ -1363,21 +1482,23 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-01"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-01",
-          "result": "`200` с полной карточкой и `seats: 4`. Идентификатор и время создания прежние, свободных мест и посещений осталось 0. Следующее чтение возвращает актуальную карточку."
-        },
+        "body": {},
         "assertions": [
-          "`200` с полной карточкой и `seats: 4`. Идентификатор и время создания прежние, свободных мест и посещений осталось 0. Следующее чтение возвращает актуальную карточку."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200` с полной карточкой и `seats: 4`. Идентификатор и время создания прежние, свободных мест и посещений осталось 0. Следующее чтение возвращает актуальную карточку."
+            ]
+          }
         ]
       }
     },
@@ -1393,21 +1514,23 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-02"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-02",
-          "result": "`200`, `seats: 1`, остаток 6. Освобождено 2 места."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `seats: 1`, остаток 6. Освобождено 2 места."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `seats: 1`, остаток 6. Освобождено 2 места."
+            ]
+          }
         ]
       }
     },
@@ -1423,21 +1546,23 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-03"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-03",
-          "result": "В каждом варианте `200`. Освобождено одно место и возвращено одно посещение."
-        },
+        "body": {},
         "assertions": [
-          "В каждом варианте `200`. Освобождено одно место и возвращено одно посещение."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `200`. Освобождено одно место и возвращено одно посещение."
+            ]
+          }
         ]
       }
     },
@@ -1453,21 +1578,23 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-04"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-04",
-          "result": "`200` с текущей полной карточкой. Бронь, занятость и абонемент не изменились."
-        },
+        "body": {},
         "assertions": [
-          "`200` с текущей полной карточкой. Бронь, занятость и абонемент не изменились."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200` с текущей полной карточкой. Бронь, занятость и абонемент не изменились."
+            ]
+          }
         ]
       }
     },
@@ -1483,21 +1610,25 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-05"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-05",
-          "result": "`409`, `capacity-exceeded`."
-        },
+        "body": {},
         "assertions": [
-          "`409`, `capacity-exceeded`."
+          {
+            "status": 409,
+            "reasons": [
+              "capacity-exceeded"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, `capacity-exceeded`."
+            ]
+          }
         ]
       }
     },
@@ -1513,21 +1644,25 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-06"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-06",
-          "result": "`409`, `pass-exhausted`."
-        },
+        "body": {},
         "assertions": [
-          "`409`, `pass-exhausted`."
+          {
+            "status": 409,
+            "reasons": [
+              "pass-exhausted"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, `pass-exhausted`."
+            ]
+          }
         ]
       }
     },
@@ -1543,21 +1678,23 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-07"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-07",
-          "result": "`200`, `seats: 2`. Списано одно посещение."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `seats: 2`. Списано одно посещение."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `seats: 2`. Списано одно посещение."
+            ]
+          }
         ]
       }
     },
@@ -1573,21 +1710,25 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-08"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-08",
-          "result": "`409`, `pass-expired`."
-        },
+        "body": {},
         "assertions": [
-          "`409`, `pass-expired`."
+          {
+            "status": 409,
+            "reasons": [
+              "pass-expired"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, `pass-expired`."
+            ]
+          }
         ]
       }
     },
@@ -1603,21 +1744,25 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-09"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-09",
-          "result": "В каждом варианте `409`, `class-started`."
-        },
+        "body": {},
         "assertions": [
-          "В каждом варианте `409`, `class-started`."
+          {
+            "status": 409,
+            "reasons": [
+              "class-started"
+            ],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `409`, `class-started`."
+            ]
+          }
         ]
       }
     },
@@ -1633,21 +1778,25 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-10"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-10",
-          "result": "В каждом варианте `409`, `class-cancelled`."
-        },
+        "body": {},
         "assertions": [
-          "В каждом варианте `409`, `class-cancelled`."
+          {
+            "status": 409,
+            "reasons": [
+              "class-cancelled"
+            ],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `409`, `class-cancelled`."
+            ]
+          }
         ]
       }
     },
@@ -1663,21 +1812,25 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-11"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-11",
-          "result": "В каждом варианте `409`, `enrollment-cancelled`."
-        },
+        "body": {},
         "assertions": [
-          "В каждом варианте `409`, `enrollment-cancelled`."
+          {
+            "status": 409,
+            "reasons": [
+              "enrollment-cancelled"
+            ],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `409`, `enrollment-cancelled`."
+            ]
+          }
         ]
       }
     },
@@ -1693,21 +1846,23 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-12"
-        }
+        "body": {}
       },
       "expected": {
         "status": 404,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-12",
-          "result": "В каждом варианте `404`. Чужая бронь и абонемент владельца не меняются."
-        },
+        "body": {},
         "assertions": [
-          "В каждом варианте `404`. Чужая бронь и абонемент владельца не меняются."
+          {
+            "status": 404,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `404`. Чужая бронь и абонемент владельца не меняются."
+            ]
+          }
         ]
       }
     },
@@ -1723,21 +1878,23 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-13"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-13",
-          "result": "В каждом варианте `400`."
-        },
+        "body": {},
         "assertions": [
-          "В каждом варианте `400`."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "В каждом варианте `400`."
+            ]
+          }
         ]
       }
     },
@@ -1753,21 +1910,23 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-14"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-14",
-          "result": "`200` с бронью на 3 места. Повторного списания нет."
-        },
+        "body": {},
         "assertions": [
-          "`200` с бронью на 3 места. Повторного списания нет."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200` с бронью на 3 места. Повторного списания нет."
+            ]
+          }
         ]
       }
     },
@@ -1783,21 +1942,25 @@
         "path": "/enrollments/{id}/seats",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "EUS-15"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "EUS-15",
-          "result": "Один `200`, один `409` с `capacity-exceeded`. Суммарная занятость достигает вместимости, одно посещение списано у победившего клиента."
-        },
+        "body": {},
         "assertions": [
-          "Один `200`, один `409` с `capacity-exceeded`. Суммарная занятость достигает вместимости, одно посещение списано у победившего клиента."
+          {
+            "status": 200,
+            "reasons": [
+              "capacity-exceeded"
+            ],
+            "fields": {},
+            "invariants": [
+              "Один `200`, один `409` с `capacity-exceeded`. Суммарная занятость достигает вместимости, одно посещение списано у победившего клиента."
+            ]
+          }
         ]
       }
     },
@@ -1813,21 +1976,25 @@
         "path": "/analytics/load",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "RLD-01"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "RLD-01",
-          "result": "`200`. В `items` одна строка с `date=\"2026-10-01\"`, данными зала 11, `classesCount=2`, `totalCapacity=22`, `bookedSeats=8`. Форма ответа точно соответствует контракту."
-        },
+        "body": {},
         "assertions": [
-          "`200`. В `items` одна строка с `date=\"2026-10-01\"`, данными зала 11, `classesCount=2`, `totalCapacity=22`, `bookedSeats=8`. Форма ответа точно соответствует контракту."
+          {
+            "status": 200,
+            "reasons": [
+              "items"
+            ],
+            "fields": {},
+            "invariants": [
+              "`200`. В `items` одна строка с `date=\"2026-10-01\"`, данными зала 11, `classesCount=2`, `totalCapacity=22`, `bookedSeats=8`. Форма ответа точно соответствует контракту."
+            ]
+          }
         ]
       }
     },
@@ -1843,21 +2010,23 @@
         "path": "/analytics/load",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "RLD-02"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "RLD-02",
-          "result": "`200`. Пары (дата, зал) в порядке `(2026-10-01, 11)`, `(2026-10-01, 22)`, `(2026-10-03, 11)`. Строк для 2 октября и зала 33 нет."
-        },
+        "body": {},
         "assertions": [
-          "`200`. Пары (дата, зал) в порядке `(2026-10-01, 11)`, `(2026-10-01, 22)`, `(2026-10-03, 11)`. Строк для 2 октября и зала 33 нет."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Пары (дата, зал) в порядке `(2026-10-01, 11)`, `(2026-10-01, 22)`, `(2026-10-03, 11)`. Строк для 2 октября и зала 33 нет."
+            ]
+          }
         ]
       }
     },
@@ -1873,21 +2042,23 @@
         "path": "/analytics/load",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "RLD-03"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "RLD-03",
-          "result": "`200`. Есть две строки за 1 и 2 октября по одному занятию в каждой. Занятия 30 сентября и 3 октября по UTC исключены."
-        },
+        "body": {},
         "assertions": [
-          "`200`. Есть две строки за 1 и 2 октября по одному занятию в каждой. Занятия 30 сентября и 3 октября по UTC исключены."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Есть две строки за 1 и 2 октября по одному занятию в каждой. Занятия 30 сентября и 3 октября по UTC исключены."
+            ]
+          }
         ]
       }
     },
@@ -1903,21 +2074,23 @@
         "path": "/analytics/load",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "RLD-04"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "RLD-04",
-          "result": "`200`. Одна строка для зала 11 с `classesCount=1`, `totalCapacity=9`, `bookedSeats=2`. Строки для зала 22 нет."
-        },
+        "body": {},
         "assertions": [
-          "`200`. Одна строка для зала 11 с `classesCount=1`, `totalCapacity=9`, `bookedSeats=2`. Строки для зала 22 нет."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Одна строка для зала 11 с `classesCount=1`, `totalCapacity=9`, `bookedSeats=2`. Строки для зала 22 нет."
+            ]
+          }
         ]
       }
     },
@@ -1933,21 +2106,23 @@
         "path": "/analytics/load",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "RLD-05"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "RLD-05",
-          "result": "`200`. Строка присутствует с `classesCount=1`, `totalCapacity=8`, `bookedSeats=0`."
-        },
+        "body": {},
         "assertions": [
-          "`200`. Строка присутствует с `classesCount=1`, `totalCapacity=8`, `bookedSeats=0`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Строка присутствует с `classesCount=1`, `totalCapacity=8`, `bookedSeats=0`."
+            ]
+          }
         ]
       }
     },
@@ -1963,21 +2138,23 @@
         "path": "/analytics/load",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "RLD-06"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "RLD-06",
-          "result": "`200`. Строки относятся только к залу 22 и учитывают только его занятия."
-        },
+        "body": {},
         "assertions": [
-          "`200`. Строки относятся только к залу 22 и учитывают только его занятия."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Строки относятся только к залу 22 и учитывают только его занятия."
+            ]
+          }
         ]
       }
     },
@@ -1993,21 +2170,23 @@
         "path": "/analytics/load",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "RLD-07"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "RLD-07",
-          "result": "Оба ответа `200` с `items=[]`."
-        },
+        "body": {},
         "assertions": [
-          "Оба ответа `200` с `items=[]`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Оба ответа `200` с `items=[]`."
+            ]
+          }
         ]
       }
     },
@@ -2023,21 +2202,23 @@
         "path": "/analytics/load",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "RLD-08"
-        }
+        "body": {}
       },
       "expected": {
         "status": 403,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "RLD-08",
-          "result": "`403`, данные сводки не возвращаются."
-        },
+        "body": {},
         "assertions": [
-          "`403`, данные сводки не возвращаются."
+          {
+            "status": 403,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`403`, данные сводки не возвращаются."
+            ]
+          }
         ]
       }
     },
@@ -2053,21 +2234,23 @@
         "path": "/analytics/load",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "RLD-09"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "RLD-09",
-          "result": "Каждый запрос получает `400`."
-        },
+        "body": {},
         "assertions": [
-          "Каждый запрос получает `400`."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Каждый запрос получает `400`."
+            ]
+          }
         ]
       }
     },
@@ -2083,21 +2266,23 @@
         "path": "/analytics/load",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "RLD-10"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "RLD-10",
-          "result": "Каждый запрос получает `400`. Моменты времени отклоняются как с явным смещением, так и без него."
-        },
+        "body": {},
         "assertions": [
-          "Каждый запрос получает `400`. Моменты времени отклоняются как с явным смещением, так и без него."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Каждый запрос получает `400`. Моменты времени отклоняются как с явным смещением, так и без него."
+            ]
+          }
         ]
       }
     },
@@ -2113,21 +2298,23 @@
         "path": "/analytics/load",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "RLD-11"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "RLD-11",
-          "result": "`bookedSeats` последовательно равно 3, 5 и 3. Во всех трёх ответах `200`, `classesCount=1`, `totalCapacity=8`, дата и зал совпадают."
-        },
+        "body": {},
         "assertions": [
-          "`bookedSeats` последовательно равно 3, 5 и 3. Во всех трёх ответах `200`, `classesCount=1`, `totalCapacity=8`, дата и зал совпадают."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`bookedSeats` последовательно равно 3, 5 и 3. Во всех трёх ответах `200`, `classesCount=1`, `totalCapacity=8`, дата и зал совпадают."
+            ]
+          }
         ]
       }
     },
@@ -2143,21 +2330,25 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-01"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-01",
-          "result": "`200`. `items` содержит оба занятия в порядке 09:00, 11:00 с данными занятия и зала. Набор полей и типы соответствуют контракту, времена переданы в UTC, `continuationToken=null`."
-        },
+        "body": {},
         "assertions": [
-          "`200`. `items` содержит оба занятия в порядке 09:00, 11:00 с данными занятия и зала. Набор полей и типы соответствуют контракту, времена переданы в UTC, `continuationToken=null`."
+          {
+            "status": 200,
+            "reasons": [
+              "items"
+            ],
+            "fields": {},
+            "invariants": [
+              "`200`. `items` содержит оба занятия в порядке 09:00, 11:00 с данными занятия и зала. Набор полей и типы соответствуют контракту, времена переданы в UTC, `continuationToken=null`."
+            ]
+          }
         ]
       }
     },
@@ -2173,21 +2364,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-02"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-02",
-          "result": "`200`. В ответе только занятия в 09:00 и 09:59."
-        },
+        "body": {},
         "assertions": [
-          "`200`. В ответе только занятия в 09:00 и 09:59."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. В ответе только занятия в 09:00 и 09:59."
+            ]
+          }
         ]
       }
     },
@@ -2203,21 +2396,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-03"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-03",
-          "result": "Оба запроса дают `200` и включают только занятие в 09:00 UTC."
-        },
+        "body": {},
         "assertions": [
-          "Оба запроса дают `200` и включают только занятие в 09:00 UTC."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Оба запроса дают `200` и включают только занятие в 09:00 UTC."
+            ]
+          }
         ]
       }
     },
@@ -2233,21 +2428,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-04"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-04",
-          "result": "`200`. Каждое возвращённое занятие проходит в зале 22, занятия зала 11 отсутствуют."
-        },
+        "body": {},
         "assertions": [
-          "`200`. Каждое возвращённое занятие проходит в зале 22, занятия зала 11 отсутствуют."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Каждое возвращённое занятие проходит в зале 22, занятия зала 11 отсутствуют."
+            ]
+          }
         ]
       }
     },
@@ -2263,21 +2460,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-05"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-05",
-          "result": "`200`, `items=[]`, `continuationToken=null`."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `items=[]`, `continuationToken=null`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `items=[]`, `continuationToken=null`."
+            ]
+          }
         ]
       }
     },
@@ -2293,21 +2492,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-06"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-06",
-          "result": "`200`, `items=[]`, `continuationToken=null` в обоих случаях."
-        },
+        "body": {},
         "assertions": [
-          "`200`, `items=[]`, `continuationToken=null` в обоих случаях."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, `items=[]`, `continuationToken=null` в обоих случаях."
+            ]
+          }
         ]
       }
     },
@@ -2323,21 +2524,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-07"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-07",
-          "result": "`200` для всех. У занятия `freeSeats=3`, `mySeats` соответственно 3, 4 и 0."
-        },
+        "body": {},
         "assertions": [
-          "`200` для всех. У занятия `freeSeats=3`, `mySeats` соответственно 3, 4 и 0."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200` для всех. У занятия `freeSeats=3`, `mySeats` соответственно 3, 4 и 0."
+            ]
+          }
         ]
       }
     },
@@ -2353,21 +2556,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-08"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-08",
-          "result": "`200`. Занятие присутствует, `freeSeats=0`."
-        },
+        "body": {},
         "assertions": [
-          "`200`. Занятие присутствует, `freeSeats=0`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. Занятие присутствует, `freeSeats=0`."
+            ]
+          }
         ]
       }
     },
@@ -2383,21 +2588,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-09"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-09",
-          "result": "`200`. `freeSeats=0`. Значение `mySeats` равно сумме активных мест клиента."
-        },
+        "body": {},
         "assertions": [
-          "`200`. `freeSeats=0`. Значение `mySeats` равно сумме активных мест клиента."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. `freeSeats=0`. Значение `mySeats` равно сумме активных мест клиента."
+            ]
+          }
         ]
       }
     },
@@ -2413,21 +2620,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-10"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-10",
-          "result": "Первая страница содержит первые 20 занятий и строковый токен. Вторая содержит последнее занятие и `continuationToken=null`. Оба ответа `200`."
-        },
+        "body": {},
         "assertions": [
-          "Первая страница содержит первые 20 занятий и строковый токен. Вторая содержит последнее занятие и `continuationToken=null`. Оба ответа `200`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Первая страница содержит первые 20 занятий и строковый токен. Вторая содержит последнее занятие и `continuationToken=null`. Оба ответа `200`."
+            ]
+          }
         ]
       }
     },
@@ -2443,21 +2652,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-11"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-11",
-          "result": "Все 4 занятия получены ровно один раз. Каждая страница содержит 1 занятие. Порядок времени начала не убывает."
-        },
+        "body": {},
         "assertions": [
-          "Все 4 занятия получены ровно один раз. Каждая страница содержит 1 занятие. Порядок времени начала не убывает."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Все 4 занятия получены ровно один раз. Каждая страница содержит 1 занятие. Порядок времени начала не убывает."
+            ]
+          }
         ]
       }
     },
@@ -2473,21 +2684,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-12"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-12",
-          "result": "`200`, 100 элементов, `continuationToken=null`."
-        },
+        "body": {},
         "assertions": [
-          "`200`, 100 элементов, `continuationToken=null`."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, 100 элементов, `continuationToken=null`."
+            ]
+          }
         ]
       }
     },
@@ -2503,21 +2716,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-13"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-13",
-          "result": "Каждый запрос получает `400`."
-        },
+        "body": {},
         "assertions": [
-          "Каждый запрос получает `400`."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Каждый запрос получает `400`."
+            ]
+          }
         ]
       }
     },
@@ -2533,21 +2748,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-14"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-14",
-          "result": "Каждый запрос получает `400`."
-        },
+        "body": {},
         "assertions": [
-          "Каждый запрос получает `400`."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Каждый запрос получает `400`."
+            ]
+          }
         ]
       }
     },
@@ -2563,21 +2780,23 @@
         "path": "/schedule",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "SCH-15"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "SCH-15",
-          "result": "`400`, страница не выдаётся."
-        },
+        "body": {},
         "assertions": [
-          "`400`, страница не выдаётся."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400`, страница не выдаётся."
+            ]
+          }
         ]
       }
     },
@@ -2593,21 +2812,23 @@
         "path": "/enrollments/waitlist/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WCA-01"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WCA-01",
-          "result": "`200`, тело `{\"id\":501,\"status\":\"cancelled\"}`. Очередь стала пустой. Брони, занятые места и остатки посещений прежние."
-        },
+        "body": {},
         "assertions": [
-          "`200`, тело `{\"id\":501,\"status\":\"cancelled\"}`. Очередь стала пустой. Брони, занятые места и остатки посещений прежние."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, тело `{\"id\":501,\"status\":\"cancelled\"}`. Очередь стала пустой. Брони, занятые места и остатки посещений прежние."
+            ]
+          }
         ]
       }
     },
@@ -2623,21 +2844,23 @@
         "path": "/enrollments/waitlist/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WCA-02"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WCA-02",
-          "result": "`200`. На первом занятии порядок А, В, Г, их позиции 1, 2, 3. Очередь второго занятия не меняется."
-        },
+        "body": {},
         "assertions": [
-          "`200`. На первом занятии порядок А, В, Г, их позиции 1, 2, 3. Очередь второго занятия не меняется."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`. На первом занятии порядок А, В, Г, их позиции 1, 2, 3. Очередь второго занятия не меняется."
+            ]
+          }
         ]
       }
     },
@@ -2653,21 +2876,23 @@
         "path": "/enrollments/waitlist/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WCA-03"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WCA-03",
-          "result": "Активную бронь на 1 место получает Б в ходе отмены исходной брони. А не получает места и сохраняет остаток посещений."
-        },
+        "body": {},
         "assertions": [
-          "Активную бронь на 1 место получает Б в ходе отмены исходной брони. А не получает места и сохраняет остаток посещений."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Активную бронь на 1 место получает Б в ходе отмены исходной брони. А не получает места и сохраняет остаток посещений."
+            ]
+          }
         ]
       }
     },
@@ -2683,21 +2908,23 @@
         "path": "/enrollments/waitlist/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WCA-04"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WCA-04",
-          "result": "Отмена даёт `200`. Карточка показывает прежний размер и статус активной брони, остаток посещений прежний."
-        },
+        "body": {},
         "assertions": [
-          "Отмена даёт `200`. Карточка показывает прежний размер и статус активной брони, остаток посещений прежний."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Отмена даёт `200`. Карточка показывает прежний размер и статус активной брони, остаток посещений прежний."
+            ]
+          }
         ]
       }
     },
@@ -2713,21 +2940,23 @@
         "path": "/enrollments/waitlist/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WCA-05"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WCA-05",
-          "result": "`200`, тело совпадает с первым. Состав и порядок очереди, брони и остатки посещений прежние."
-        },
+        "body": {},
         "assertions": [
-          "`200`, тело совпадает с первым. Состав и порядок очереди, брони и остатки посещений прежние."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200`, тело совпадает с первым. Состав и порядок очереди, брони и остатки посещений прежние."
+            ]
+          }
         ]
       }
     },
@@ -2743,21 +2972,23 @@
         "path": "/enrollments/waitlist/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WCA-06"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WCA-06",
-          "result": "`200` с первоначальным `id: 501`, `status: cancelled`. Новая запись А остаётся действующей и сохраняет позицию."
-        },
+        "body": {},
         "assertions": [
-          "`200` с первоначальным `id: 501`, `status: cancelled`. Новая запись А остаётся действующей и сохраняет позицию."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`200` с первоначальным `id: 501`, `status: cancelled`. Новая запись А остаётся действующей и сохраняет позицию."
+            ]
+          }
         ]
       }
     },
@@ -2773,21 +3004,23 @@
         "path": "/enrollments/waitlist/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WCA-07"
-        }
+        "body": {}
       },
       "expected": {
         "status": 404,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WCA-07",
-          "result": "`404` в каждом случае. Состояние не меняется."
-        },
+        "body": {},
         "assertions": [
-          "`404` в каждом случае. Состояние не меняется."
+          {
+            "status": 404,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`404` в каждом случае. Состояние не меняется."
+            ]
+          }
         ]
       }
     },
@@ -2803,21 +3036,23 @@
         "path": "/enrollments/waitlist/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WCA-08"
-        }
+        "body": {}
       },
       "expected": {
         "status": 404,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WCA-08",
-          "result": "`404`. Другие записи не меняются."
-        },
+        "body": {},
         "assertions": [
-          "`404`. Другие записи не меняются."
+          {
+            "status": 404,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`404`. Другие записи не меняются."
+            ]
+          }
         ]
       }
     },
@@ -2833,21 +3068,23 @@
         "path": "/enrollments/waitlist/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WCA-09"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WCA-09",
-          "result": "`400` для каждого запроса. Состояние очереди прежнее."
-        },
+        "body": {},
         "assertions": [
-          "`400` для каждого запроса. Состояние очереди прежнее."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400` для каждого запроса. Состояние очереди прежнее."
+            ]
+          }
         ]
       }
     },
@@ -2863,21 +3100,23 @@
         "path": "/enrollments/waitlist/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WCA-10"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WCA-10",
-          "result": "Оба возвращают `200` с одинаковым телом. Запись исключена один раз, остальные участники сдвинулись на одну позицию. Брони и остатки посещений прежние."
-        },
+        "body": {},
         "assertions": [
-          "Оба возвращают `200` с одинаковым телом. Запись исключена один раз, остальные участники сдвинулись на одну позицию. Брони и остатки посещений прежние."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Оба возвращают `200` с одинаковым телом. Запись исключена один раз, остальные участники сдвинулись на одну позицию. Брони и остатки посещений прежние."
+            ]
+          }
         ]
       }
     },
@@ -2893,21 +3132,23 @@
         "path": "/enrollments/waitlist/{id}/cancel",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WCA-11"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WCA-11",
-          "result": "Если запись А исключена до распределения мест, А их не получает. При любом порядке нет превышения вместимости, отрицательного остатка или двойного списания. Ответ при уже преобразованной записи определяется выбранным поведением."
-        },
+        "body": {},
         "assertions": [
-          "Если запись А исключена до распределения мест, А их не получает. При любом порядке нет превышения вместимости, отрицательного остатка или двойного списания. Ответ при уже преобразованной записи определяется выбранным поведением."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "Если запись А исключена до распределения мест, А их не получает. При любом порядке нет превышения вместимости, отрицательного остатка или двойного списания. Ответ при уже преобразованной записи определяется выбранным поведением."
+            ]
+          }
         ]
       }
     },
@@ -2923,21 +3164,25 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-01"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-01",
-          "result": "`201`, `classId: 101`, `seats: 1`, `position: 1`, числовой `id`, `createdAt` в UTC. Поля ответа точно по контракту. Появилась одна запись в очереди. Брони, занятые места и остатки посещений прежние."
-        },
+        "body": {},
         "assertions": [
-          "`201`, `classId: 101`, `seats: 1`, `position: 1`, числовой `id`, `createdAt` в UTC. Поля ответа точно по контракту. Появилась одна запись в очереди. Брони, занятые места и остатки посещений прежние."
+          {
+            "status": 201,
+            "reasons": [
+              "id"
+            ],
+            "fields": {},
+            "invariants": [
+              "`201`, `classId: 101`, `seats: 1`, `position: 1`, числовой `id`, `createdAt` в UTC. Поля ответа точно по контракту. Появилась одна запись в очереди. Брони, занятые места и остатки посещений прежние."
+            ]
+          }
         ]
       }
     },
@@ -2953,21 +3198,23 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-02"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-02",
-          "result": "`201`, `seats: 3`. Запись сохраняет запрос на 3 места. Число свободных мест и остаток посещений прежние."
-        },
+        "body": {},
         "assertions": [
-          "`201`, `seats: 3`. Запись сохраняет запрос на 3 места. Число свободных мест и остаток посещений прежние."
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`, `seats: 3`. Запись сохраняет запрос на 3 места. Число свободных мест и остаток посещений прежние."
+            ]
+          }
         ]
       }
     },
@@ -2983,21 +3230,26 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-03"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-03",
-          "result": "`409`, значение `reason` — `seats-available`. Бронь и запись в очереди не создаются."
-        },
+        "body": {},
         "assertions": [
-          "`409`, значение `reason` — `seats-available`. Бронь и запись в очереди не создаются."
+          {
+            "status": 409,
+            "reasons": [
+              "reason",
+              "seats-available"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, значение `reason` — `seats-available`. Бронь и запись в очереди не создаются."
+            ]
+          }
         ]
       }
     },
@@ -3013,21 +3265,23 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-04"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-04",
-          "result": "`201`. Существующая бронь и её размер сохранены. Добавлена одна запись в очереди."
-        },
+        "body": {},
         "assertions": [
-          "`201`. Существующая бронь и её размер сохранены. Добавлена одна запись в очереди."
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`. Существующая бронь и её размер сохранены. Добавлена одна запись в очереди."
+            ]
+          }
         ]
       }
     },
@@ -3043,21 +3297,23 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-05"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-05",
-          "result": "`201`, `position: 2`. Ранее отменённая запись не учитывается."
-        },
+        "body": {},
         "assertions": [
-          "`201`, `position: 2`. Ранее отменённая запись не учитывается."
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`, `position: 2`. Ранее отменённая запись не учитывается."
+            ]
+          }
         ]
       }
     },
@@ -3073,21 +3329,26 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-06"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-06",
-          "result": "`409`, значение `reason` — `already-waiting`. Действующая запись сохраняет прежний размер и позицию."
-        },
+        "body": {},
         "assertions": [
-          "`409`, значение `reason` — `already-waiting`. Действующая запись сохраняет прежний размер и позицию."
+          {
+            "status": 409,
+            "reasons": [
+              "reason",
+              "already-waiting"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, значение `reason` — `already-waiting`. Действующая запись сохраняет прежний размер и позицию."
+            ]
+          }
         ]
       }
     },
@@ -3103,21 +3364,23 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-07"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-07",
-          "result": "`201`, `classId: 102`, `position: 1`. Запись на `101` сохраняется."
-        },
+        "body": {},
         "assertions": [
-          "`201`, `classId: 102`, `position: 1`. Запись на `101` сохраняется."
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`, `classId: 102`, `position: 1`. Запись на `101` сохраняется."
+            ]
+          }
         ]
       }
     },
@@ -3133,21 +3396,23 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-08"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-08",
-          "result": "`201`, `position: 3`. Прежняя запись не занимает позицию."
-        },
+        "body": {},
         "assertions": [
-          "`201`, `position: 3`. Прежняя запись не занимает позицию."
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`, `position: 3`. Прежняя запись не занимает позицию."
+            ]
+          }
         ]
       }
     },
@@ -3163,21 +3428,26 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-09"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-09",
-          "result": "`409`, значение `reason` — `class-started`. Запись в очереди не добавлена."
-        },
+        "body": {},
         "assertions": [
-          "`409`, значение `reason` — `class-started`. Запись в очереди не добавлена."
+          {
+            "status": 409,
+            "reasons": [
+              "reason",
+              "class-started"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, значение `reason` — `class-started`. Запись в очереди не добавлена."
+            ]
+          }
         ]
       }
     },
@@ -3193,21 +3463,26 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-10"
-        }
+        "body": {}
       },
       "expected": {
         "status": 409,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-10",
-          "result": "`409`, значение `reason` — `class-cancelled`. Запись в очереди не добавлена."
-        },
+        "body": {},
         "assertions": [
-          "`409`, значение `reason` — `class-cancelled`. Запись в очереди не добавлена."
+          {
+            "status": 409,
+            "reasons": [
+              "reason",
+              "class-cancelled"
+            ],
+            "fields": {},
+            "invariants": [
+              "`409`, значение `reason` — `class-cancelled`. Запись в очереди не добавлена."
+            ]
+          }
         ]
       }
     },
@@ -3223,21 +3498,23 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-11"
-        }
+        "body": {}
       },
       "expected": {
         "status": 404,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-11",
-          "result": "`404`. Состояние не меняется."
-        },
+        "body": {},
         "assertions": [
-          "`404`. Состояние не меняется."
+          {
+            "status": 404,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`404`. Состояние не меняется."
+            ]
+          }
         ]
       }
     },
@@ -3253,21 +3530,23 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-12"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-12",
-          "result": "`400` для каждого запроса. Запись в очереди не добавлена."
-        },
+        "body": {},
         "assertions": [
-          "`400` для каждого запроса. Запись в очереди не добавлена."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400` для каждого запроса. Запись в очереди не добавлена."
+            ]
+          }
         ]
       }
     },
@@ -3283,21 +3562,23 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-13"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-13",
-          "result": "`400` во всех вариантах. Запись в очереди не добавлена."
-        },
+        "body": {},
         "assertions": [
-          "`400` во всех вариантах. Запись в очереди не добавлена."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400` во всех вариантах. Запись в очереди не добавлена."
+            ]
+          }
         ]
       }
     },
@@ -3313,21 +3594,23 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-14"
-        }
+        "body": {}
       },
       "expected": {
         "status": 400,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-14",
-          "result": "`400` во всех вариантах. Запись в очереди не добавлена."
-        },
+        "body": {},
         "assertions": [
-          "`400` во всех вариантах. Запись в очереди не добавлена."
+          {
+            "status": 400,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`400` во всех вариантах. Запись в очереди не добавлена."
+            ]
+          }
         ]
       }
     },
@@ -3343,21 +3626,23 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-15"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-15",
-          "result": "`201`, `position: 2`. Запись принадлежит клиенту А. Запись клиента Б не меняется. Дополнительное поле отсутствует в ответе."
-        },
+        "body": {},
         "assertions": [
-          "`201`, `position: 2`. Запись принадлежит клиенту А. Запись клиента Б не меняется. Дополнительное поле отсутствует в ответе."
+          {
+            "status": 201,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "`201`, `position: 2`. Запись принадлежит клиенту А. Запись клиента Б не меняется. Дополнительное поле отсутствует в ответе."
+            ]
+          }
         ]
       }
     },
@@ -3373,21 +3658,26 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-16"
-        }
+        "body": {}
       },
       "expected": {
         "status": 201,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-16",
-          "result": "Один `201`, остальные `409` со значением `reason` `already-waiting`. Действует одна запись, места и посещения сохранены."
-        },
+        "body": {},
         "assertions": [
-          "Один `201`, остальные `409` со значением `reason` `already-waiting`. Действует одна запись, места и посещения сохранены."
+          {
+            "status": 201,
+            "reasons": [
+              "reason",
+              "already-waiting"
+            ],
+            "fields": {},
+            "invariants": [
+              "Один `201`, остальные `409` со значением `reason` `already-waiting`. Действует одна запись, места и посещения сохранены."
+            ]
+          }
         ]
       }
     },
@@ -3403,21 +3693,23 @@
         "path": "/enrollments/waitlist",
         "headers": {},
         "query": {},
-        "body": {
-          "acceptanceCase": "WJO-17"
-        }
+        "body": {}
       },
       "expected": {
         "status": 200,
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": {
-          "acceptanceCase": "WJO-17",
-          "result": "К завершению отмены у А есть активная бронь на 1 место и списано 1 посещение. Б остаётся в очереди первым и сохраняет остаток посещений. Вместимость соблюдена."
-        },
+        "body": {},
         "assertions": [
-          "К завершению отмены у А есть активная бронь на 1 место и списано 1 посещение. Б остаётся в очереди первым и сохраняет остаток посещений. Вместимость соблюдена."
+          {
+            "status": 200,
+            "reasons": [],
+            "fields": {},
+            "invariants": [
+              "К завершению отмены у А есть активная бронь на 1 место и списано 1 посещение. Б остаётся в очереди первым и сохраняет остаток посещений. Вместимость соблюдена."
+            ]
+          }
         ]
       }
     }
